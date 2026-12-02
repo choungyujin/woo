@@ -2899,7 +2899,7 @@
       </div>
     </div>
     <div class="a71-topbtns">
-      <span class="a71-build" id="a71Build">빌드 114</span>
+      <span class="a71-build" id="a71Build">빌드 115</span>
       <button id="a71Refresh" type="button" title="암호화된 최신 데이터를 다시 불러옵니다">↻</button>
       <button id="a71Lock" type="button" title="지금 잠그기">🔒</button>
     </div>
@@ -2971,7 +2971,7 @@
 
   <section class="a71-panel" data-p="manage" role="tabpanel" aria-label="관리">
     <div id="a71Manage"></div>
-    <div class="a71-sec"><h2>⚙️ 앱 · 알림 · 데이터</h2><span>빌드 114</span></div>
+    <div class="a71-sec"><h2>⚙️ 앱 · 알림 · 데이터</h2><span>빌드 115</span></div>
     <div id="a71ManageHost"></div>
   </section>
 
@@ -16570,7 +16570,7 @@ var AiriaMp4 = (function(){
   var OTA_BODY_URL = "https://raw.githubusercontent.com/choungyujin/woo/master/board/app.enc.json";
   var OTA_PIN = "099900";
   var OTA_APP_VERSION = "1.10";
-  var OTA_APP_BUILD = 114;
+  var OTA_APP_BUILD = 115;
   var OTA_TIMEOUT = 5000;          /* 버전 확인: 비차단 5초 */
   var OTA_BODY_TIMEOUT = 90000;    /* 본문 내려받기 */
   var OTA_CHUNK = 192 * 1024;      /* 저장 청크(원본 바이트) */
@@ -18897,8 +18897,17 @@ var AiriaMp4 = (function(){
     var tags = psTags(idea, plat);
     return tags ? (body + "\n\n" + tags) : body;
   }
-  function psUploadUrl(plat, text){
-    if(plat === "threads") return "https://www.threads.com/intent/post?text=" + encodeURIComponent(text);
+  function psUploadUrl(plat, text, idea){
+    if(plat === "threads"){
+      /* 빌드 115 — 스레드 새 글은 공식 주제를 tag= 로 함께 넘긴다(Meta 규격: . & 줄바꿈·탭 불가, 50자 이하). */
+      var u = "https://www.threads.com/intent/post?text=" + encodeURIComponent(text);
+      var sc = psScript(idea, "threads") || {};
+      var tg = String(sc.topic || (idea && idea.topic) || "").replace(/^#+/, "").trim();
+      tg = tg.replace(/[\r\n\t]+/g, " ").replace(/[.&]/g, " ").replace(/\s+/g, " ").trim();
+      if(tg.length > 50) tg = tg.slice(0, 50).replace(/[\s.&]+$/, "");
+      if(tg) u += "&tag=" + encodeURIComponent(tg);
+      return u;
+    }
     if(plat === "shorts") return "https://studio.youtube.com/";
     return "https://www.instagram.com/";
   }
@@ -19062,7 +19071,7 @@ var AiriaMp4 = (function(){
         (cards ? '<ul class="ps-list">' + cards + '</ul>'
                : '<p class="ps-note">이 플랫폼에서 올릴 대본을 모두 올렸어요. 아래 <b>카드뉴스</b>에서 디자인을 고르거나, 관리 탭에서 기록을 지우면 다시 보입니다.</p>') +
         '<p class="ps-note">' + (plat === "threads"
-            ? "🚀 를 누르면 <b>글쓰기 창에 방금 고른 문구가 채워진 채</b> 열립니다. 해시태그까지 같이 들어가요."
+            ? "🚀 를 누르면 <b>글쓰기 창에 방금 고른 문구와 공식 주제가 채워진 채</b> 열립니다. 사진은 ‘대표 이미지’로 받아 직접 붙여 주세요."
             : (plat === "shorts"
               ? "🚀 는 유튜브 스튜디오를 엽니다. 영상은 위 ‘영상 만들기’에서 만들어 저장한 파일을 올려 주세요."
               : "🚀 는 인스타그램을 엽니다(앱이 있으면 앱으로). 사진·영상은 ‘대표 이미지’로 받아 올려 주세요.")) +
@@ -19142,9 +19151,9 @@ var AiriaMp4 = (function(){
         return;
       }
       if(kind === "go"){
-        var url = psUploadUrl(plat, text);
+        var url = psUploadUrl(plat, text, idea);
         try { window.open(url, "_blank", "noopener"); } catch(err){ location.href = url; }
-        qrToast(plat === "threads" ? "스레드 글쓰기 창을 열었어요 · 문구가 채워져 있어요" : "올릴 화면을 열었어요 · 로그인은 직접 해주세요");
+        qrToast(plat === "threads" ? "스레드 글쓰기 창을 열었어요 · 문구와 공식 주제가 채워져 있어요" : "올릴 화면을 열었어요 · 로그인은 직접 해주세요");
         return;
       }
       if(kind === "done"){
@@ -19462,7 +19471,7 @@ var AiriaMp4 = (function(){
      ========================================================================== */
   (function(){
     "use strict";
-    var BUILD = 114;   /* 화면 배지 — app_version.py 의 APP_BUILD 를 따라간다 */
+    var BUILD = 115;   /* 화면 배지 — app_version.py 의 APP_BUILD 를 따라간다 */
     var KEY = "arisia949_v71_v1";
     var TABS = ["package", "threads", "insta", "reels", "youtube", "studio", "gallery", "quick", "reply", "manage"];
     var CH = ["threads", "feed", "reels", "shorts"];
@@ -19710,9 +19719,10 @@ var AiriaMp4 = (function(){
       var sc = scriptOf(it, ch) || {};
       var tp = String(sc.topic || (it && it.topic) || "").replace(/^#/, "").trim();
       if(!tp) return "";
+      /* 빌드 115 — [바로 열기]가 tag= 로 이 주제를 자동 입력한다(빌드 113의 ‘직접 골라 주세요’ 안내를 바꿈). */
       return '<div class="a71-topic" data-topic="' + esc(tp) + '">' +
-        '<span class="lb">주제 추가</span><b>' + esc(tp) + '</b>' +
-        '<span class="note">스레드 작성 화면에서 [주제 추가]를 눌러 이 주제를 골라 주세요 · 복사되는 글에는 들어가지 않아요</span>' +
+        '<span class="lb">공식 주제</span><b>' + esc(tp) + '</b>' +
+        '<span class="note">아래 <b>[바로 열기]</b>를 누르면 글과 이 주제가 함께 채워진 스레드 작성 창이 열려요 · 복사되는 글에는 들어가지 않아요</span>' +
       "</div>";
     }
     function tagChipsHtml(it, ch){
@@ -20476,11 +20486,13 @@ var AiriaMp4 = (function(){
       if(!text){ toast("공유할 본문이 없어요"); return; }
       /* ① 본문+해시태그를 먼저 클립보드에 — 공유 시트에서 글이 빠지는 앱 대비 */
       copyTextSilent(text, function(ok){ recordCopy(text); });
+      /* 빌드 115 — 공유 시트(OS 인텐트)에는 스레드 주제 칸이 없다. 주제는 [바로 열기]의 tag= 로만 들어간다. */
       var hint = "올린 뒤 [✓ 발행 완료 · 다음] 을 눌러 주세요";
+      if((ch || "") === "threads") hint = "공유 창에는 주제 칸이 없어요 — 주제는 [바로 열기]로 넣어 주세요 · 올린 뒤 [✓ 발행 완료 · 다음]";
       if(nativeSharePhoto(text, du, imgName)){ toast("사진+본문을 공유 창으로 넘겼어요 — " + hint, null, null, 6000); return; }
       if(webSharePhoto(text, du, imgName, function(ok){ if(ok) toast("공유를 마쳤어요 — " + hint, null, null, 6000); })) return;
       toast("이 기기 앱에선 사진+글 공유가 제한돼 있어요 — 본문은 복사했어요. 앱에서 사진을 골라 붙여 주세요");
-      openUrl(uploadUrl(ch || "threads", text));
+      openUrl(uploadUrl(ch || "threads", text, threadTopicOf(it)));
     }
 
     /* ---------------------------------------------------------------- 유튜브 성장 카드 (빌드 91)
@@ -20870,8 +20882,9 @@ var AiriaMp4 = (function(){
           "</div>" +
           '<div class="a71-btnrow" style="margin-top:6px">' +
             '<button class="a71-btn" type="button" id="a71CopyScript" style="flex:1">원클릭 복사</button>' +
-            '<button class="a71-btn" type="button" id="a71OpenScript">바로 열기</button>' +
+            '<button class="a71-btn" type="button" id="a71OpenScript">' + ((S.chan || "threads") === "threads" ? "바로 열기 · 주제 자동" : "바로 열기") + '</button>' +
           "</div>" +
+          ((S.chan || "threads") === "threads" ? '<p class="a71-note" style="margin:4px 0 0">🧵 [바로 열기] = 본문 + 공식 주제(<b>' + esc(threadTopicOf(it) || "—") + '</b>) 자동 입력 · 사진은 [사진+본문 한번에 복사]로 붙여 주세요.</p>' : "") +
         "</div>" +
 
         '<div class="a71-card tight">' +
@@ -20967,9 +20980,9 @@ var AiriaMp4 = (function(){
       var rules = (g && Array.isArray(g.threadRules)) ? g.threadRules : [];
       if(!rules.length) return "";
       return '<div class="a71-card tight" id="a71ThreadRules">' +
-          '<div class="a71-h"><h2>스레드 글 규칙</h2><span class="right">빌드 114</span></div>' +
+          '<div class="a71-h"><h2>스레드 글 규칙</h2><span class="right">빌드 115</span></div>' +
           '<ul class="a71-cnrule">' + rules.map(function(x){ return "<li>" + esc(String(x)) + "</li>"; }).join("") + "</ul>" +
-          '<p class="a71-note">본문 끝 #해시태그는 붙이지 않습니다 — 스레드 주제는 <b>1개</b>만, 작성 화면에서 [주제 추가]로 골라 주세요. 아래 배지가 이 대본의 주제입니다.</p>' +
+          '<p class="a71-note">본문 끝 #해시태그는 붙이지 않습니다 — 스레드 주제는 <b>1개</b>만. <b>[바로 열기]</b>를 누르면 본문과 공식 주제가 함께 채워진 작성 창이 열립니다. 아래 배지가 이 대본의 주제예요.</p>' +
         "</div>";
     }
     /* ---------------------------------------------------------------- 인스타 프로필·피드·발행 가이드 (빌드 93)
@@ -21074,8 +21087,9 @@ var AiriaMp4 = (function(){
             tagChipsHtml(it, ch) +
             '<div class="a71-btnrow" style="margin-top:10px">' +
               '<button class="a71-btn solid sm" type="button" data-copych="' + ch + '" style="flex:1">복사</button>' +
-              '<button class="a71-btn sm" type="button" data-opench="' + ch + '">바로 열기</button>' +
+              '<button class="a71-btn sm" type="button" data-opench="' + ch + '">' + (ch === "threads" ? "바로 열기 · 주제 자동" : "바로 열기") + '</button>' +
             "</div>" +
+            (ch === "threads" ? '<p class="a71-note" style="margin:6px 0 0">🧵 [바로 열기] = 본문 + 공식 주제(<b>' + esc(threadTopicOf(it) || "—") + '</b>) 자동 입력 · 사진은 [사진 복사]로 복사해 작성 창에 붙여넣으면 돼요. [사진+본문 바로 올리기]는 공유 시트라 주제 칸이 없어요.</p>' : "") +
             '<div class="a71-btnrow" style="margin-top:6px">' +
               '<button class="a71-btn coral sm wide" type="button" data-pubdone="' + ch + '" data-idea="' + esc(it.id) + '">✓ 발행 완료 · 다음</button>' +
             "</div>" +
@@ -21889,8 +21903,10 @@ var AiriaMp4 = (function(){
           return;
         }
         if(t.hasAttribute("data-copych")){
+          /* 빌드 115 — 채널 카드에 보이는 그 대본(그 채널의 지금 후보)을 복사한다. 패키지 탭의 다른 채널 대본이 섞이지 않게. */
           var ch = t.getAttribute("data-copych");
-          copyText(hookOf(it, ch) + "\n\n" + bodyOf(it, ch) + "\n\n" + activeTags(it, ch).join(" "));
+          var itCH = candIdea(ch, 0) || it;
+          copyText(hookOf(itCH, ch) + "\n\n" + bodyOf(itCH, ch) + "\n\n" + activeTags(itCH, ch).join(" "));
           return;
         }
         if(t.hasAttribute("data-tag")){
@@ -21906,7 +21922,13 @@ var AiriaMp4 = (function(){
           toast(activeTags(it, tch).indexOf(tg) >= 0 ? "해시태그를 켰어요 · 복사문에 바로 붙습니다" : "해시태그를 뺐어요 · 복사문에서 빠집니다");
           return;
         }
-        if(t.hasAttribute("data-opench")){ openUrl(uploadUrl(t.getAttribute("data-opench"), bodyOf(it, t.getAttribute("data-opench")))); return; }
+        if(t.hasAttribute("data-opench")){
+          /* 빌드 115 — 카드에 보이는 그 채널의 대본으로 열고, 스레드는 공식 주제를 tag= 로 함께 넘긴다. */
+          var chO = t.getAttribute("data-opench");
+          var itO = candIdea(chO, 0) || it;
+          openUrl(uploadUrl(chO, bodyOf(itO, chO), threadTopicOf(itO)));
+          return;
+        }
         if(t.hasAttribute("data-settheme")){
           var key = t.getAttribute("data-settheme");
           S.theme[studioIdea().id] = key; save();
@@ -22153,7 +22175,7 @@ var AiriaMp4 = (function(){
           var body = bodyOf(it, S.chan || "threads"), hook = hookOf(it, S.chan || "threads");
           copyText(hook + "\n\n" + body + "\n\n" + activeTags(it, S.chan || "threads").join(" "));
         }
-        if(id === "a71OpenScript"){ openUrl(uploadUrl(S.chan || "threads", bodyOf(it, S.chan || "threads"))); }
+        if(id === "a71OpenScript"){ openUrl(uploadUrl(S.chan || "threads", bodyOf(it, S.chan || "threads"), threadTopicOf(it))); }
         if(id === "a71Publish"){ publish(it); }
         if(id === "a71RefreshDesign"){
           if(!it) return;
@@ -22174,8 +22196,27 @@ var AiriaMp4 = (function(){
         }
       });
     }
-    function uploadUrl(ch, text){
-      if(ch === "threads") return "https://www.threads.com/intent/post?text=" + encodeURIComponent(String(text || "").slice(0, 480));
+    /* 빌드 115 — 스레드 공식 주제(topic)를 Web Intent 의 tag= 로 넘긴다.
+       유진님 확인(2026-12-02 21:24): threads.com/intent/post?text=…&tag=앱개발일기 로 열면
+       ‘커뮤니티 또는 주제’ 칸에 그 공식 주제가 자동으로 들어간다.
+       Meta 규격: tag 에 줄바꿈·탭·마침표(.)·앰퍼샌드(&) 불가, 50자 이하 — 공백으로 정리하고 넘긴다. */
+    function normalizeThreadTopic(tp){
+      var s = String(tp == null ? "" : tp).replace(/^#+/, "").trim();
+      s = s.replace(/[\r\n\t]+/g, " ").replace(/[.&]/g, " ").replace(/\s+/g, " ").trim();
+      if(s.length > 50) s = s.slice(0, 50).replace(/[\s.&]+$/, "");
+      return s;
+    }
+    function threadTopicOf(it){
+      var sc = scriptOf(it, "threads") || {};
+      return normalizeThreadTopic(sc.topic || (it && it.topic) || "");
+    }
+    function uploadUrl(ch, text, topic){
+      if(ch === "threads"){
+        var u = "https://www.threads.com/intent/post?text=" + encodeURIComponent(String(text || "").slice(0, 480));
+        var tg = normalizeThreadTopic(topic);
+        if(tg) u += "&tag=" + encodeURIComponent(tg);
+        return u;
+      }
       if(ch === "shorts") return "https://studio.youtube.com/";
       return "https://www.instagram.com/";
     }
@@ -22444,7 +22485,7 @@ var AiriaMp4 = (function(){
      ========================================================================== */
   (function(){
     "use strict";
-    var BUILD = 114;
+    var BUILD = 115;
     function $(id){ return document.getElementById(id); }
     function weekday(d){ return ["일","월","화","수","목","금","토"][d.getDay()]; }
     function dateText(){
