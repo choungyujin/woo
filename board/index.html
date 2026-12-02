@@ -2508,8 +2508,16 @@
   .a71-sigcard .head b{font-size:13.5px; font-weight:800; letter-spacing:-.01em}
   .a71-sigcard .head em{font-style:normal; font-size:10px; font-weight:800; color:var(--a-coral); background:var(--a-coral-soft); padding:2px 7px; border-radius:999px}
   .a71-sigcard .head span{margin-left:auto; font-size:11px; color:var(--a-muted); font-weight:700}
-  .a71-sigcard .shots{display:flex; gap:4px; padding:0 12px}
-  .a71-sigcard .shots img{width:25%; border-radius:8px; border:1px solid var(--a-line2); display:block}
+  /* 빌드 113 — 4장 미리보기 잘림 수정: flex + gap + width:25% 면 4장 폭 합이 100%+간격(12px)이 되어
+     오른쪽 여백을 먹고, overflow:hidden 에 4번째 카드 오른쪽 테두리가 잘려 나갔다. grid 1fr 는 간격을 폭에서 빼고 나눈다. */
+  .a71-sigcard .shots{display:grid; grid-template-columns:repeat(4, minmax(0, 1fr)); gap:4px; padding:0 12px}
+  .a71-sigcard .shots img{display:block; width:100%; height:auto; aspect-ratio:4 / 5; object-fit:cover; border-radius:8px; border:1px solid var(--a-line2)}
+  /* 빌드 113 — 스레드는 본문 끝 해시태그 대신 ‘주제 추가’ 안내 (복사되는 글에는 들어가지 않는다) */
+  .a71-topic{display:flex; align-items:center; gap:8px; flex-wrap:wrap; margin-top:10px; padding:10px 12px;
+    border:1px dashed rgba(124,104,207,.45); border-radius:12px; background:rgba(124,104,207,.06)}
+  .a71-topic .lb{font-size:10.5px; font-weight:800; color:#7C68CF; background:#fff; border:1px solid rgba(124,104,207,.35); border-radius:999px; padding:2px 8px}
+  .a71-topic b{font-size:13.5px; font-weight:800; letter-spacing:-.01em; color:#2A2440}
+  .a71-topic .note{flex:1 1 100%; font-size:11.5px; color:var(--a-muted); line-height:1.55}
   .a71-sigcard .foot{display:flex; gap:6px; padding:10px 12px 12px; flex-wrap:wrap}
   .a71-sigcard .foot .a71-btn{flex:1}
   .a71-sigcard .foot .a71-btn.share4{flex:1 1 100%}
@@ -2891,7 +2899,7 @@
       </div>
     </div>
     <div class="a71-topbtns">
-      <span class="a71-build" id="a71Build">빌드 112</span>
+      <span class="a71-build" id="a71Build">빌드 113</span>
       <button id="a71Refresh" type="button" title="암호화된 최신 데이터를 다시 불러옵니다">↻</button>
       <button id="a71Lock" type="button" title="지금 잠그기">🔒</button>
     </div>
@@ -2963,7 +2971,7 @@
 
   <section class="a71-panel" data-p="manage" role="tabpanel" aria-label="관리">
     <div id="a71Manage"></div>
-    <div class="a71-sec"><h2>⚙️ 앱 · 알림 · 데이터</h2><span>빌드 112</span></div>
+    <div class="a71-sec"><h2>⚙️ 앱 · 알림 · 데이터</h2><span>빌드 113</span></div>
     <div id="a71ManageHost"></div>
   </section>
 
@@ -15421,18 +15429,30 @@ var AiriaMp4 = (function(){
     g.textAlign = "right"; g.fillText(fbNum(idx, total), x + w - 76, y + 84); g.textAlign = "left";
     fbRule(g, pad, y + 116, innerW, "rgba(124,104,207,.20)", 1);
 
-    /* 제목 — 최대 2줄 (표지도 본문도) */
-    var L = fbFitBox(g, "900", s.line || "", innerW, cover ? 300 : 268, cover ? 92 : 84, 44, 2, 1.18, "gothic", false);
-    var subM = (s.sub ? fbMeasure(g, "500", s.sub, innerW, 28, 21, 2, 1.58, "gothic", true) : { h: 0 });
-    var blockH = L.h + (s.sub ? 50 + subM.h : 0);
-    var top = y + 168, bot = y + h - 132;
-    var y0 = top + Math.max(0, (bot - top - blockH) / 2);
+    /* 제목 — 최대 2줄 (표지도 본문도). 빌드 113 — 4장(마지막)에서도 카드 밖으로 넘치지 않도록
+       제목+서브 실제 높이를 재서 [카드 위 168 ~ 카드 아래 132] 안에 넣고, 넘치면 서브를 1줄로 줄인다. */
+    var top = y + 168, bot = y + h - 175, avail = bot - top;
+    var GAP = 50, SUBBASE = 62, subLines = 2, L, subM, blockH;
+    function fitBlock(subN){
+      L = fbFitBox(g, "900", s.line || "", innerW, cover ? 300 : 268, cover ? 92 : 84, 44, 2, 1.18, "gothic", false);
+      subM = s.sub ? fbMeasure(g, "500", s.sub, innerW, 28, 21, subN, 1.58, "gothic", true) : { h: 0 };
+      return L.h + (s.sub ? GAP + SUBBASE + subM.h : 0);
+    }
+    blockH = fitBlock(2);
+    if(blockH > avail) blockH = fitBlock(1);
+    if(blockH > avail){
+      /* 그래도 넘치면 제목 높이 제한까지 줄인다 (말줄임 없이 크기로만) */
+      var room = Math.max(160, avail - (s.sub ? GAP + SUBBASE + subM.h : 0));
+      L = fbFitBox(g, "900", s.line || "", innerW, room, cover ? 92 : 84, 40, 2, 1.18, "gothic", false);
+      blockH = L.h + (s.sub ? GAP + SUBBASE + subM.h : 0);
+    }
+    var y0 = top + Math.max(0, Math.round((avail - blockH) / 2));
     fbDraw(g, L, pad, y0 + Math.round(L.size * 0.84), INK, "left", "-1.5px", "900", "gothic", innerW);
 
     if(s.sub){
-      var sy = y0 + L.h + 50;
+      var sy = y0 + L.h + GAP;
       g.fillStyle = "rgba(124,104,207,.50)"; g.fillRect(pad, sy + 22, 30, 4);
-      fbText(g, "500", s.sub, pad, sy + 62, innerW, 28, 21, 2, MUTED, "left", 1.58, "0px", "gothic", true);
+      fbText(g, "500", s.sub, pad, sy + SUBBASE, innerW, 28, 21, subLines, MUTED, "left", 1.58, "0px", "gothic", true);
     }
 
     /* 발 — 장 이름 · 저장 안내 · 핸들 (모두 y 956 위) */
@@ -16550,7 +16570,7 @@ var AiriaMp4 = (function(){
   var OTA_BODY_URL = "https://raw.githubusercontent.com/choungyujin/woo/master/board/app.enc.json";
   var OTA_PIN = "099900";
   var OTA_APP_VERSION = "1.10";
-  var OTA_APP_BUILD = 112;
+  var OTA_APP_BUILD = 113;
   var OTA_TIMEOUT = 5000;          /* 버전 확인: 비차단 5초 */
   var OTA_BODY_TIMEOUT = 90000;    /* 본문 내려받기 */
   var OTA_CHUNK = 192 * 1024;      /* 저장 청크(원본 바이트) */
@@ -19442,7 +19462,7 @@ var AiriaMp4 = (function(){
      ========================================================================== */
   (function(){
     "use strict";
-    var BUILD = 112;   /* 화면 배지 — app_version.py 의 APP_BUILD 를 따라간다 */
+    var BUILD = 113;   /* 화면 배지 — app_version.py 의 APP_BUILD 를 따라간다 */
     var KEY = "arisia949_v71_v1";
     var TABS = ["package", "threads", "insta", "reels", "youtube", "studio", "gallery", "quick", "reply", "manage"];
     var CH = ["threads", "feed", "reels", "shorts"];
@@ -19683,7 +19703,20 @@ var AiriaMp4 = (function(){
     }
     /* 해시태그 칩 — 패키지·스레드·인스타 세 탭이 같은 도우미로 그리고 같은 상태(S.tags)를 쓴다(빌드 74).
        data-tagch 로 어느 채널 칩인지 함께 넘겨서, 다른 탭에서 켜고 꺼도 그 채널 상태로 이어진다. */
+    /* 빌드 113 — 스레드는 본문 끝 #해시태그를 쓰지 않는다. 스레드의 해시태그는 공식 ‘주제’ 하나뿐이고,
+       # 글자로 여러 개 붙이면 나머지는 그냥 글자로 남아 글이 지저분해진다(유진님 12-02 20:18 지시).
+       그래서 스레드에서는 해시태그 칩 대신 ‘주제 추가’ 배지를 그린다 — 복사되는 글에는 들어가지 않는다. */
+    function topicHtml(it, ch){
+      var sc = scriptOf(it, ch) || {};
+      var tp = String(sc.topic || (it && it.topic) || "").replace(/^#/, "").trim();
+      if(!tp) return "";
+      return '<div class="a71-topic" data-topic="' + esc(tp) + '">' +
+        '<span class="lb">주제 추가</span><b>' + esc(tp) + '</b>' +
+        '<span class="note">스레드 작성 화면에서 [주제 추가]를 눌러 이 주제를 골라 주세요 · 복사되는 글에는 들어가지 않아요</span>' +
+      "</div>";
+    }
     function tagChipsHtml(it, ch){
+      if(ch === "threads") return topicHtml(it, ch);
       var tags = tagsOf(it, ch), tst = tagState(it, ch);
       var chips = tags.map(function(t){
         return '<button class="a71-chip tag" type="button" data-tag="' + esc(t) + '" data-tagch="' + esc(ch) + '" aria-pressed="' + (tst.off[t] ? "false" : "true") + '">' + esc(t) + "</button>";
@@ -20301,6 +20334,10 @@ var AiriaMp4 = (function(){
          ① 본문 복사 ② AiriaShare.shareImage · navigator.share 공유 시트를 연다 — 저장은 [사진 저장]으로만.
        · 성공·폴백 모두 기존 복사 로깅(recordCopy → 봇가드 오늘 실행·동일 문구)에 남긴다. */
     function finalScript(it, ch){
+      /* 빌드 113 — 스레드는 본문 끝 #해시태그를 붙이지 않는다 (주제 1개는 작성 화면 [주제 추가]로만). */
+      if(ch === "threads"){
+        return [hookOf(it, ch), bodyOf(it, ch)].filter(function(x){ return String(x == null ? "" : x).trim(); }).join("\n\n");
+      }
       var parts = [hookOf(it, ch), bodyOf(it, ch), activeTags(it, ch).join(" ")];
       return parts.filter(function(x){ return String(x == null ? "" : x).trim(); }).join("\n\n");
     }
@@ -20930,9 +20967,9 @@ var AiriaMp4 = (function(){
       var rules = (g && Array.isArray(g.threadRules)) ? g.threadRules : [];
       if(!rules.length) return "";
       return '<div class="a71-card tight" id="a71ThreadRules">' +
-          '<div class="a71-h"><h2>스레드 글 규칙</h2><span class="right">빌드 93</span></div>' +
+          '<div class="a71-h"><h2>스레드 글 규칙</h2><span class="right">빌드 113</span></div>' +
           '<ul class="a71-cnrule">' + rules.map(function(x){ return "<li>" + esc(String(x)) + "</li>"; }).join("") + "</ul>" +
-          '<p class="a71-note">토픽 태그는 대본마다 <b>1개</b>만 붙입니다. 이 대본의 태그는 아래 해시태그 칩에서 확인하세요.</p>' +
+          '<p class="a71-note">본문 끝 #해시태그는 붙이지 않습니다 — 스레드 주제는 <b>1개</b>만, 작성 화면에서 [주제 추가]로 골라 주세요. 아래 배지가 이 대본의 주제입니다.</p>' +
         "</div>";
     }
     /* ---------------------------------------------------------------- 인스타 프로필·피드·발행 가이드 (빌드 93)
@@ -21129,11 +21166,12 @@ var AiriaMp4 = (function(){
         '<div class="a71-sec"><h2>몽글 연보라 · 4장</h2><span>1080×1350</span></div>' +
         '<div class="a71-sig" id="a71Sig"></div>' +
         '<div class="a71-card tight">' +
-          '<div class="a71-h"><h2>3:4 그리드 안전 규칙</h2><span class="right">빌드 93</span></div>' +
+          '<div class="a71-h"><h2>3:4 그리드 안전 규칙</h2><span class="right">빌드 113</span></div>' +
           '<ul class="a71-cnrule">' +
             "<li><b>좌우 안전 여백 15%</b> — 그리드에서 좌우가 잘려도 글자는 그대로 남습니다.</li>" +
             "<li><b>표지 제목 2줄 이내</b> — 길면 글자 크기가 줄고, 말줄임으로 자르지 않습니다.</li>" +
             "<li><b>하단 25%에는 글자 금지</b> — 인스타 그리드의 조회수 표시와 겹치지 않습니다.</li>" +
+            "<li><b>4장도 카드 안 100%</b> — 서브가 길면 1줄로 줄이고, 발(footer) 위 829px에서 끝납니다 (빌드 113에서 잘림 수정).</li>" +
           "</ul>" +
         "</div>" +
         '<p class="a71-note" style="margin-top:10px">[🚀 4장+본문 바로 올리기]는 본문+해시태그를 클립보드에 넣고 4장을 만들어 새 앱(1.9.0)에선 공유 창으로 바로 넘깁니다 — 갤러리에 저장하지 않아요. 올린 뒤에는 맨 위 [✓ 발행 완료 · 다음] 을 직접 눌러 주세요.</p>' +
@@ -22406,7 +22444,7 @@ var AiriaMp4 = (function(){
      ========================================================================== */
   (function(){
     "use strict";
-    var BUILD = 112;
+    var BUILD = 113;
     function $(id){ return document.getElementById(id); }
     function weekday(d){ return ["일","월","화","수","목","금","토"][d.getDay()]; }
     function dateText(){
