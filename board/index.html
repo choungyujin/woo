@@ -19750,6 +19750,11 @@ var AiriaMp4 = (function(){
       }).join("");
       return '<div class="a71-tags"><span class="a71-taglb">해시태그</span>' + chips + "</div>";
     }
+    /* 빌드 120 — 인스타 카드 스토리 스티커 문구 (scripts.feed.story) */
+    function storyOf(it){
+      var sc = scriptOf(it, "feed") || {};
+      return String(sc.story || "").trim();
+    }
     function bodyOf(it, ch){
       var sc = scriptOf(it, ch) || {};
       if(ch === "threads") return nl(sc.body || sc.caption || "");
@@ -21222,7 +21227,8 @@ var AiriaMp4 = (function(){
             '<button class="a71-btn solid sm" type="button" data-save4="' + CNT + '">4장 PNG 저장</button>' +
             '<button class="a71-btn cardnews sm share4" type="button" data-share4="' + CNT + '">🚀 4장+본문 바로 올리기</button>' +
           "</div>" +
-          '<p class="a71-note" style="padding:0 12px 12px">연보라 한 색 · 흰 메모 카드 · MONGLE NOTE</p>' +
+          (storyOf(it) ? '<p class="a71-note" style="padding:0 12px 6px">📱 <b>스토리 스티커</b> — ' + esc(storyOf(it)) + '</p>' : "") +
+          '<p class="a71-note" style="padding:0 12px 12px">연보라 한 색 · 흰 메모 카드 · MONGLE NOTE · 본문 끝에는 1초 댓글 틈(숫자·A/B)</p>' +
         "</div>";
 
       studioQueue = [];
