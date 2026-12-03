@@ -2899,7 +2899,7 @@
       </div>
     </div>
     <div class="a71-topbtns">
-      <span class="a71-build" id="a71Build">빌드 119</span>
+      <span class="a71-build" id="a71Build">빌드 120</span>
       <button id="a71Refresh" type="button" title="암호화된 최신 데이터를 다시 불러옵니다">↻</button>
       <button id="a71Lock" type="button" title="지금 잠그기">🔒</button>
     </div>
@@ -2971,7 +2971,7 @@
 
   <section class="a71-panel" data-p="manage" role="tabpanel" aria-label="관리">
     <div id="a71Manage"></div>
-    <div class="a71-sec"><h2>⚙️ 앱 · 알림 · 데이터</h2><span>빌드 119</span></div>
+    <div class="a71-sec"><h2>⚙️ 앱 · 알림 · 데이터</h2><span>빌드 120</span></div>
     <div id="a71ManageHost"></div>
   </section>
 
@@ -15398,83 +15398,98 @@ var AiriaMp4 = (function(){
          · 마지막 글자 기준선 860, 페이지 점 990 (점은 글자가 아니다)
      ========================================================================== */
   function fbMongleLav(g, v, cfg, s, idx, total){
+    /* 빌드 120 — 「몽글 페이퍼」 통일 디자인 시스템.
+       · 모든 장이 같은 좌표를 쓴다: 카드 x 76 · 위 92 · 아래 988, 글자 x 164~916
+       · 위 = 몽글노트 워드마크 + MONGLE NOTE · 오른쪽 = 01 / 04
+       · 아래 = 몽글노트 · 오늘 한 줄 · @arisia949 · 4칸 진행 막대
+       · 에디토리얼 눈썹글자(SCENE · POINT · ASK) + 제목 2줄 이내 + 서브 2줄
+       · 하단 25%(y ≥ 1012)에는 아무 글자도 두지 않는다 (카드가 988 에서 끝난다) */
     var W = TWD, H = THT, cover = (idx === 0), last = (idx === total - 1);
-    var INK = "#2A2440", MUTED = "#6A6288", LAV = "#7C68CF", CORAL = "#E9785F";
+    var INK = "#2B2440", MUTED = "#6B6386", LAV = "#7C68CF", CORAL = "#D9765C";
     g.save(); g.textBaseline = "alphabetic"; g.textAlign = "left"; g.shadowBlur = 0;
 
-    /* 바탕 — 연보라 한 색 (슬라이드마다 같은 값) */
-    g.fillStyle = "#F6F3FD"; g.fillRect(0, 0, W, H);
-    fbGlow(g, "#CBB8F7", W * 0.10, H * 0.05, W * 0.86, .50);
-    fbGlow(g, "#FFC9B6", W * 0.99, H * 0.28, W * 0.58, .30);
-    fbGlow(g, "#BFDDF7", W * 0.05, H * 0.66, W * 0.72, .26);
+    /* 바탕 — 웜크림 한 색 + 몽글 파스텔 글로우 (모든 장 같은 값) */
+    g.fillStyle = "#FBF8F2"; g.fillRect(0, 0, W, H);
+    fbGlow(g, "#CFBEF4", W * 0.08, H * 0.05, W * 0.84, .44);
+    fbGlow(g, "#FFC9B7", W * 0.98, H * 0.24, W * 0.58, .26);
+    fbGlow(g, "#C2DEF7", W * 0.04, H * 0.70, W * 0.70, .22);
 
-    /* 종이 카드 — 좌우 88px (8.1%) · 위 104 · 아래 956 (하단 25% 는 비워 둔다) */
-    var x = 88, y = 104, w = W - 176, h = 900, r = 56;
+    /* 종이 카드 — 모든 장 같은 자리 */
+    var x = 76, y = 92, w = W - 152, h = 896, r = 48;
     g.save();
-    g.shadowColor = "rgba(84,70,120,.16)"; g.shadowBlur = 56; g.shadowOffsetY = 22;
-    g.fillStyle = "rgba(255,255,255,.90)"; roundRect(g, x, y, w, h, r); g.fill();
+    g.shadowColor = "rgba(84,70,120,.14)"; g.shadowBlur = 54; g.shadowOffsetY = 20;
+    g.fillStyle = "rgba(255,255,255,.92)"; roundRect(g, x, y, w, h, r); g.fill();
     g.restore();
     g.strokeStyle = "rgba(255,255,255,.98)"; g.lineWidth = 3;
     roundRect(g, x + 1.5, y + 1.5, w - 3, h - 3, r); g.stroke();
-    g.strokeStyle = "rgba(124,104,207,.16)"; g.lineWidth = 1.5;
-    roundRect(g, x + 14, y + 14, w - 28, h - 28, r - 12); g.stroke();
+    g.strokeStyle = "rgba(124,104,207,.15)"; g.lineWidth = 1.5;
+    roundRect(g, x + 13, y + 13, w - 26, h - 26, r - 11); g.stroke();
 
-    /* 글자 영역 — 카드 안 76px 더 들어가 좌우 164px(15.2%) 확보 */
-    var pad = x + 76, innerW = w - 152;
+    var pad = x + 88, innerW = w - 176;      /* 164 ~ 916 */
+    var topBase = y + 64;                    /* 156 */
 
-    /* 머리 — MONGLE NOTE · 장 번호 */
-    fbFont(g, "800", 21, "7px", "mono"); g.fillStyle = LAV;
-    g.fillText("MONGLE NOTE", pad, y + 84);
-    fbFont(g, "700", 19, "2px", "mono"); g.fillStyle = "rgba(106,98,136,.66)";
-    g.textAlign = "right"; g.fillText(fbNum(idx, total), x + w - 76, y + 84); g.textAlign = "left";
-    fbRule(g, pad, y + 116, innerW, "rgba(124,104,207,.20)", 1);
+    /* 머리 — 몽글노트 (한글 워드마크) + MONGLE NOTE · 오른쪽 장 번호 */
+    fbFont(g, "800", 27, "-0.5px", "gothic"); g.fillStyle = INK;
+    g.fillText("몽글노트", pad, topBase);
+    fbFont(g, "700", 14, "4.5px", "mono"); g.fillStyle = "rgba(107,99,134,.70)";
+    g.fillText("MONGLE NOTE", pad + 126, topBase - 2);
+    fbFont(g, "700", 20, "2px", "mono"); g.fillStyle = "rgba(107,99,134,.82)";
+    g.textAlign = "right"; g.fillText(fbNum(idx, total), x + w - 88, topBase); g.textAlign = "left";
+    fbRule(g, pad, y + 98, innerW, "rgba(124,104,207,.18)", 1.5);
 
-    /* 제목 — 최대 2줄 (표지도 본문도). 빌드 113 — 4장(마지막)에서도 카드 밖으로 넘치지 않도록
-       제목+서브 실제 높이를 재서 [카드 위 168 ~ 카드 아래 132] 안에 넣고, 넘치면 서브를 1줄로 줄인다. */
-    var top = y + 168, bot = y + h - 175, avail = bot - top;
-    var GAP = 50, SUBBASE = 62, subLines = 2, L, subM, blockH;
-    function fitBlock(subN){
-      L = fbFitBox(g, "900", s.line || "", innerW, cover ? 300 : 268, cover ? 92 : 84, 44, 2, 1.18, "gothic", false);
-      subM = s.sub ? fbMeasure(g, "500", s.sub, innerW, 28, 21, subN, 1.58, "gothic", true) : { h: 0 };
-      return L.h + (s.sub ? GAP + SUBBASE + subM.h : 0);
-    }
-    blockH = fitBlock(2);
-    if(blockH > avail) blockH = fitBlock(1);
-    if(blockH > avail){
-      /* 그래도 넘치면 제목 높이 제한까지 줄인다 (말줄임 없이 크기로만) */
-      var room = Math.max(160, avail - (s.sub ? GAP + SUBBASE + subM.h : 0));
-      L = fbFitBox(g, "900", s.line || "", innerW, room, cover ? 92 : 84, 40, 2, 1.18, "gothic", false);
-      blockH = L.h + (s.sub ? GAP + SUBBASE + subM.h : 0);
-    }
-    var y0 = top + Math.max(0, Math.round((avail - blockH) / 2));
-    fbDraw(g, L, pad, y0 + Math.round(L.size * 0.84), INK, "left", "-1.5px", "900", "gothic", innerW);
+    /* 눈썹글자 — 장마다 같은 자리, 역할만 바뀐다 */
+    var ROLE_EN = { "표지": "TODAY'S NOTE", "장면": "SCENE", "핵심": "POINT", "반전": "TURN",
+                    "이유": "WHY", "전환": "TURN", "질문": "ASK", "여운": "AFTER" };
+    var eye = ROLE_EN[String(s.role || "")] || (cover ? "TODAY'S NOTE" : "NOTE");
+    var eyeY = y + 160;                       /* 252 */
+    g.fillStyle = cover ? CORAL : LAV;
+    g.fillRect(pad, eyeY - 26, 26, 3);
+    fbFont(g, "800", 18, "5px", "mono");
+    g.fillText(eye, pad, eyeY);
 
+    /* 제목 — 눈썹 아래 ~ 캡션 위 사이에서 세로 가운데.
+       캡션(서브)은 모든 장 같은 높이(발 괘선 위 62px)에 앉는다 — 시리즈로 보이게. */
+    var top = eyeY + 46;                      /* 298 */
+    var footRule0 = y + 746;                  /* 838 */
+    var subSize = 26, subLH = 1.56, subBase = footRule0 - 62;   /* 776 */
+    var subM = s.sub ? fbMeasure(g, "500", s.sub, innerW, subSize, 21, 2, subLH, "gothic", true) : { h: 0 };
+    var titleBot = footRule0 - 56;            /* 782 — 캡션은 그 위에 겹치지 않게 낮게 앉는다 */
+    var L = fbFitBox(g, "900", s.line || "", innerW, titleBot - top, cover ? 96 : 82, 44, 2, 1.16, "gothic", true);
+    var y0 = top + Math.max(0, Math.round((titleBot - top - L.h) / 2));
+    fbDraw(g, L, pad, y0 + Math.round(L.size * 0.82), INK, "left", "-1.2px", "900", "gothic", innerW);
     if(s.sub){
-      var sy = y0 + L.h + GAP;
-      g.fillStyle = "rgba(124,104,207,.50)"; g.fillRect(pad, sy + 22, 30, 4);
-      fbText(g, "500", s.sub, pad, sy + SUBBASE, innerW, 28, 21, subLines, MUTED, "left", 1.58, "0px", "gothic", true);
+      g.fillStyle = "rgba(124,104,207,.45)"; g.fillRect(pad, subBase - 46, 26, 3);
+      fbText(g, "500", s.sub, pad, subBase, innerW, subSize, 21, 2, MUTED, "left", subLH, "0px", "gothic", true);
     }
 
-    /* 발 — 장 이름 · 저장 안내 · 핸들 (모두 y 956 위) */
-    var footY = y + h - 96;
-    fbRule(g, pad, footY - 66, innerW, "rgba(42,36,64,.10)", 1);
+    /* 장 번호 워터마크 — 아주 옅게, 시리즈 표식 */
+    g.save();
+    fbFont(g, "900", 232, "-8px", "mono"); g.textAlign = "right";
+    g.fillStyle = "rgba(124,104,207,.055)";
+    g.fillText(fbIdx(idx), x + w - 84, y + 690);
+    g.restore();
+
+    /* 발 — 몽글노트 표기 · 저장 안내 · @arisia949 */
+    var footRule = footRule0;                 /* 838 */
+    fbRule(g, pad, footRule, innerW, "rgba(43,36,64,.10)", 1.5);
+    var footBase = footRule + 46;             /* 884 */
     if(last){
-      fbPill(g, "저장해두기", pad, footY - 56, 24, INK, "#F6F3FD", 28, 14, "gothic", "800");
-      fbFont(g, "600", 20, "1px", "mono"); g.fillStyle = "rgba(106,98,136,.86)";
-      g.fillText("오늘 한 줄 적어두기", pad + 196, footY - 12);
+      var pw = fbPill(g, "저장해두기", pad, footRule + 20, 21, INK, "#FBF8F2", 24, 12, "gothic", "800");
+      fbFont(g, "600", 18, "0.4px", "gothic"); g.fillStyle = "rgba(107,99,134,.86)";
+      g.fillText("오늘 한 줄 적어두기", pad + pw + 18, footBase - 6);
     } else {
-      fbFont(g, "700", 19, "4px", "mono"); g.fillStyle = cover ? CORAL : "rgba(106,98,136,.72)";
-      g.fillText(cover ? "TODAY'S NOTE" : (fbRole(s) || "NOTE"), pad, footY - 12);
+      fbFont(g, "600", 18, "0.4px", "gothic"); g.fillStyle = "rgba(107,99,134,.86)";
+      g.fillText("몽글노트 · 오늘 한 줄", pad, footBase - 6);
     }
-    fbFont(g, "600", 20, "1px", "mono"); g.fillStyle = "rgba(106,98,136,.86)";
-    g.textAlign = "right"; g.fillText(fbHandle(), x + w - 76, footY - 12); g.textAlign = "left";
+    fbFont(g, "700", 19, "1px", "mono"); g.fillStyle = "rgba(107,99,134,.88)";
+    g.textAlign = "right"; g.fillText(fbHandle(), x + w - 88, footBase - 6); g.textAlign = "left";
 
-    /* 페이지 점 — 글자 아님 · y 990 (하단 25% 시작 1012 위) */
-    var dots = total, dw = 11, gap = 16, tw = dots * dw + (dots - 1) * gap;
-    var dx = (W - tw) / 2, dy = y + h - 36;
-    for(var i = 0; i < dots; i++){
-      g.fillStyle = (i === idx) ? LAV : "rgba(124,104,207,.24)";
-      g.beginPath(); g.arc(dx + i * (dw + gap) + dw / 2, dy, (i === idx) ? 5.5 : 4, 0, Math.PI * 2); g.fill();
+    /* 진행 막대 — 4칸 (모든 장 같은 자리, 지금 장만 진하게) */
+    var segN = Math.max(1, total), segW = (innerW - (segN - 1) * 10) / segN;
+    var sy2 = y + h - 54;                     /* 934 */
+    for(var i = 0; i < segN; i++){
+      g.fillStyle = (i === idx) ? LAV : "rgba(124,104,207,.20)";
+      roundRect(g, pad + i * (segW + 10), sy2, segW, 4, 2); g.fill();
     }
     g.restore();
   }
@@ -16570,7 +16585,7 @@ var AiriaMp4 = (function(){
   var OTA_BODY_URL = "https://raw.githubusercontent.com/choungyujin/woo/master/board/app.enc.json";
   var OTA_PIN = "099900";
   var OTA_APP_VERSION = "1.10";
-  var OTA_APP_BUILD = 119;
+  var OTA_APP_BUILD = 120;
   var OTA_TIMEOUT = 5000;          /* 버전 확인: 비차단 5초 */
   var OTA_BODY_TIMEOUT = 90000;    /* 본문 내려받기 */
   var OTA_CHUNK = 192 * 1024;      /* 저장 청크(원본 바이트) */
@@ -19471,7 +19486,7 @@ var AiriaMp4 = (function(){
      ========================================================================== */
   (function(){
     "use strict";
-    var BUILD = 119;   /* 화면 배지 — app_version.py 의 APP_BUILD 를 따라간다 */
+    var BUILD = 120;   /* 화면 배지 — app_version.py 의 APP_BUILD 를 따라간다 */
     var KEY = "arisia949_v71_v1";
     var TABS = ["package", "threads", "insta", "reels", "youtube", "studio", "gallery", "quick", "reply", "manage"];
     var CH = ["threads", "feed", "reels", "shorts"];
@@ -20346,7 +20361,13 @@ var AiriaMp4 = (function(){
     function finalScript(it, ch){
       /* 빌드 113 — 스레드는 본문 끝 #해시태그를 붙이지 않는다 (주제 1개는 작성 화면 [주제 추가]로만). */
       if(ch === "threads"){
-        return [hookOf(it, ch), bodyOf(it, ch)].filter(function(x){ return String(x == null ? "" : x).trim(); }).join("\n\n");
+        /* 빌드 120 — 훅을 본문 밖에 두는 3문단 대본이라, 복사·바로 열기 글은 훅 + 본문.
+           옛 대본처럼 본문이 이미 훅으로 시작하면 두 번 쓰지 않는다. */
+        var h120 = String(hookOf(it, ch) || "").trim();
+        var b120 = String(bodyOf(it, ch) || "").trim();
+        if(!b120) return h120;
+        if(!h120 || b120.indexOf(h120) === 0) return b120;
+        return h120 + "\n\n" + b120;
       }
       var parts = [hookOf(it, ch), bodyOf(it, ch), activeTags(it, ch).join(" ")];
       return parts.filter(function(x){ return String(x == null ? "" : x).trim(); }).join("\n\n");
@@ -20980,7 +21001,7 @@ var AiriaMp4 = (function(){
       var rules = (g && Array.isArray(g.threadRules)) ? g.threadRules : [];
       if(!rules.length) return "";
       return '<div class="a71-card tight" id="a71ThreadRules">' +
-          '<div class="a71-h"><h2>스레드 글 규칙</h2><span class="right">빌드 119</span></div>' +
+          '<div class="a71-h"><h2>스레드 글 규칙</h2><span class="right">빌드 120</span></div>' +
           '<ul class="a71-cnrule">' + rules.map(function(x){ return "<li>" + esc(String(x)) + "</li>"; }).join("") + "</ul>" +
           '<p class="a71-note">본문 끝 #해시태그는 붙이지 않습니다 — 스레드 주제는 <b>1개</b>만. <b>[바로 열기]</b>를 누르면 본문과 공식 주제가 함께 채워진 작성 창이 열립니다. 아래 배지가 이 대본의 주제예요.</p>' +
         "</div>";
@@ -21926,7 +21947,7 @@ var AiriaMp4 = (function(){
           /* 빌드 115 — 카드에 보이는 그 채널의 대본으로 열고, 스레드는 공식 주제를 tag= 로 함께 넘긴다. */
           var chO = t.getAttribute("data-opench");
           var itO = candIdea(chO, 0) || it;
-          openUrl(uploadUrl(chO, bodyOf(itO, chO), threadTopicOf(itO)));
+          openUrl(uploadUrl(chO, chO === "threads" ? finalScript(itO, "threads") : bodyOf(itO, chO), threadTopicOf(itO)));  /* 빌드 120 — 스레드는 훅 포함 */
           return;
         }
         if(t.hasAttribute("data-settheme")){
@@ -22172,10 +22193,13 @@ var AiriaMp4 = (function(){
           sharePhotoNow(duSN2, finalScript(it, chPkg), shareImgName(it, chPkg, duSN2, true), chPkg, it);
         }
         if(id === "a71CopyScript"){
-          var body = bodyOf(it, S.chan || "threads"), hook = hookOf(it, S.chan || "threads");
-          copyText(hook + "\n\n" + body + "\n\n" + activeTags(it, S.chan || "threads").join(" "));
+          copyText(finalScript(it, S.chan || "threads"));
         }
-        if(id === "a71OpenScript"){ openUrl(uploadUrl(S.chan || "threads", bodyOf(it, S.chan || "threads"), threadTopicOf(it))); }
+        if(id === "a71OpenScript"){
+          /* 빌드 120 — 스레드 [바로 열기]는 훅까지 포함한 최종 본문을 넣는다 */
+          var chOpen = S.chan || "threads";
+          openUrl(uploadUrl(chOpen, chOpen === "threads" ? finalScript(it, "threads") : bodyOf(it, chOpen), threadTopicOf(it)));
+        }
         if(id === "a71Publish"){ publish(it); }
         if(id === "a71RefreshDesign"){
           if(!it) return;
@@ -22485,7 +22509,7 @@ var AiriaMp4 = (function(){
      ========================================================================== */
   (function(){
     "use strict";
-    var BUILD = 119;
+    var BUILD = 120;
     function $(id){ return document.getElementById(id); }
     function weekday(d){ return ["일","월","화","수","목","금","토"][d.getDay()]; }
     function dateText(){
