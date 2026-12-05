@@ -21387,23 +21387,23 @@ var AiriaMp4 = (function(){
       }).join("");
       var html =
         '<div class="a71-card tight">' +
-          '<div class="a71-h"><h2>인스타 카드뉴스</h2><span class="right">몽글 연보라 · 한 템플릿</span></div>' +
+          '<div class="a71-h"><h2>인스타 카드뉴스</h2><span class="right">몽글 매거진 · 한 템플릿</span></div>' +
           '<p class="a71-note">대본 <b>' + esc(it.title) + "</b> — 카드뉴스 4장은 이 피드 대본의 문장 그대로(1장 훅 → 2·3장 장면·핵심 → 4장 열린 질문)입니다. " +
-            "디자인은 <b>몽글 연보라 한 가지</b>로 통일했어요 — 슬라이드마다 바탕색이 바뀌지 않습니다.</p>" +
+            "디자인은 <b>몽글 매거진 한 가지</b>로 통일했어요 — 웜크림 종이 위에 세리프 활자, 장마다 프레임만 바뀝니다.</p>" +
           '<div class="a71-chiprow" style="margin-top:9px">' + ideaBar + "</div>" +
           '<div class="a71-sec" style="margin:12px 0 6px"><h2 style="font-size:12.5px">브랜딩 배지</h2><span>' + esc(S.badge) + "</span></div>" +
           '<div class="a71-chiprow">' + badges + "</div>" +
         "</div>" +
         studioPubHtml(it) +
-        '<div class="a71-sec"><h2>몽글 연보라 · 4장</h2><span>1080×1350</span></div>' +
+        '<div class="a71-sec"><h2>몽글 매거진 · 4장</h2><span>1080×1350</span></div>' +
         '<div class="a71-sig" id="a71Sig"></div>' +
         '<div class="a71-card tight">' +
-          '<div class="a71-h"><h2>3:4 그리드 안전 규칙</h2><span class="right">빌드 114</span></div>' +
+          '<div class="a71-h"><h2>3:4 그리드 안전 규칙</h2><span class="right">빌드 125</span></div>' +
           '<ul class="a71-cnrule">' +
-            "<li><b>좌우 안전 여백 15%</b> — 그리드에서 좌우가 잘려도 글자는 그대로 남습니다.</li>" +
+            "<li><b>좌우 안전 여백</b> — 글자는 x 150~930 안쪽에만. 그리드에서 잘려도 남습니다.</li>" +
             "<li><b>표지 제목 2줄 이내</b> — 길면 글자 크기가 줄고, 말줄임으로 자르지 않습니다.</li>" +
             "<li><b>하단 25%에는 글자 금지</b> — 인스타 그리드의 조회수 표시와 겹치지 않습니다.</li>" +
-            "<li><b>4장도 카드 안 100%</b> — 서브가 길면 1줄로 줄이고, 발(footer) 위 829px에서 끝납니다 (빌드 113에서 잘림 수정).</li>" +
+            "<li><b>4장도 카드 안 100%</b> — 제목·캡션은 실제 높이를 재서 카드 안에서 끝납니다. 1초 댓글 틈은 선택 알약 두 개로 그립니다.</li>" +
           "</ul>" +
         "</div>" +
         '<p class="a71-note" style="margin-top:10px">[🚀 4장+본문 바로 올리기]는 본문+해시태그를 클립보드에 넣고 4장을 만들어 새 앱(1.9.0)에선 공유 창으로 바로 넘깁니다 — 갤러리에 저장하지 않아요. 올린 뒤에는 맨 위 [✓ 발행 완료 · 다음] 을 직접 눌러 주세요.</p>' +
@@ -21413,14 +21413,14 @@ var AiriaMp4 = (function(){
 
       var sigHost = $("a71Sig");
       sigHost.innerHTML = '<div class="a71-sigcard" data-theme="' + CNT + '">' +
-          '<div class="head"><em>한 템플릿</em><b>몽글 연보라</b><span>4장</span></div>' +
+          '<div class="head"><em>한 템플릿</em><b>몽글 매거진</b><span>4장</span></div>' +
           '<div class="shots" data-shots="' + CNT + '"></div>' +
           '<div class="foot">' +
             '<button class="a71-btn solid sm" type="button" data-save4="' + CNT + '">4장 PNG 저장</button>' +
             '<button class="a71-btn cardnews sm share4" type="button" data-share4="' + CNT + '">🚀 4장+본문 바로 올리기</button>' +
           "</div>" +
           (storyOf(it) ? '<p class="a71-note" style="padding:0 12px 6px">📱 <b>스토리 스티커</b> — ' + esc(storyOf(it)) + '</p>' : "") +
-          '<p class="a71-note" style="padding:0 12px 12px">연보라 한 색 · 흰 메모 카드 · MONGLE NOTE · 본문 끝에는 1초 댓글 틈(숫자·A/B)</p>' +
+          '<p class="a71-note" style="padding:0 12px 12px">웜크림 종이 · 헤어라인 프레임 · 세리프 위계 · MONGLE NOTE · 4장은 선택 알약(1·2)으로 1초 댓글 틈</p>' +
         "</div>";
 
       studioQueue = [];
