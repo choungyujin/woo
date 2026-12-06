@@ -2,11 +2,11 @@
   "app": "아리아 소셜보드",
   "package": "com.arisia.socialboard",
   "version": "1.10",
-  "build": 133,
-  "sha256": "bf0e1251114609e40ec93d51990554ed6626c622927d88ce9ee1010019fc4b6c",
-  "bytes": 35508732,
+  "build": 134,
+  "sha256": "86e13be8850872462c0b7de6f1376d693bd5bdd272dc0638f96918c1a8cb3056",
+  "bytes": 35513797,
   "body": "app.enc.json",
   "kdf": "PBKDF2-SHA256",
   "iter": 600000,
-  "updatedAt": "2026-12-06T16:41:20+09:00"
+  "updatedAt": "2026-12-06T19:57:07+09:00"
 }
