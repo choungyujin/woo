@@ -2899,7 +2899,7 @@
       </div>
     </div>
     <div class="a71-topbtns">
-      <span class="a71-build" id="a71Build">빌드 129</span>
+      <span class="a71-build" id="a71Build">빌드 130</span>
       <button id="a71Refresh" type="button" title="암호화된 최신 데이터를 다시 불러옵니다">↻</button>
       <button id="a71Lock" type="button" title="지금 잠그기">🔒</button>
     </div>
@@ -2971,7 +2971,7 @@
 
   <section class="a71-panel" data-p="manage" role="tabpanel" aria-label="관리">
     <div id="a71Manage"></div>
-    <div class="a71-sec"><h2>⚙️ 앱 · 알림 · 데이터</h2><span>빌드 129</span></div>
+    <div class="a71-sec"><h2>⚙️ 앱 · 알림 · 데이터</h2><span>빌드 130</span></div>
     <div id="a71ManageHost"></div>
   </section>
 
@@ -16781,7 +16781,7 @@ var AiriaMp4 = (function(){
   var OTA_BODY_URL = "https://raw.githubusercontent.com/choungyujin/woo/master/board/app.enc.json";
   var OTA_PIN = "099900";
   var OTA_APP_VERSION = "1.10";
-  var OTA_APP_BUILD = 129;
+  var OTA_APP_BUILD = 130;
   var OTA_TIMEOUT = 5000;          /* 버전 확인: 비차단 5초 */
   var OTA_BODY_TIMEOUT = 90000;    /* 본문 내려받기 */
   var OTA_CHUNK = 192 * 1024;      /* 저장 청크(원본 바이트) */
@@ -19682,7 +19682,7 @@ var AiriaMp4 = (function(){
      ========================================================================== */
   (function(){
     "use strict";
-    var BUILD = 129;   /* 화면 배지 — app_version.py 의 APP_BUILD 를 따라간다 */
+    var BUILD = 130;   /* 화면 배지 — app_version.py 의 APP_BUILD 를 따라간다 */
     var KEY = "arisia949_v71_v1";
     var TABS = ["package", "threads", "insta", "reels", "youtube", "studio", "gallery", "quick", "reply", "manage"];
     var CH = ["threads", "feed", "reels", "shorts"];
@@ -21234,7 +21234,7 @@ var AiriaMp4 = (function(){
       var rules = (g && Array.isArray(g.threadRules)) ? g.threadRules : [];
       if(!rules.length) return "";
       return '<div class="a71-card tight" id="a71ThreadRules">' +
-          '<div class="a71-h"><h2>스레드 글 규칙</h2><span class="right">빌드 129</span></div>' +
+          '<div class="a71-h"><h2>스레드 글 규칙</h2><span class="right">빌드 130</span></div>' +
           '<ul class="a71-cnrule">' + rules.map(function(x){ return "<li>" + esc(String(x)) + "</li>"; }).join("") + "</ul>" +
           '<p class="a71-note">본문 끝 #해시태그는 붙이지 않습니다 — 스레드 주제는 <b>1개</b>만. <b>[바로 열기]</b>를 누르면 본문과 공식 주제가 함께 채워진 작성 창이 열립니다. 아래 배지가 이 대본의 주제예요.</p>' +
         "</div>";
@@ -21434,7 +21434,7 @@ var AiriaMp4 = (function(){
         '<div class="a71-sec"><h2>몽글 매거진 · 4장</h2><span>1080×1350</span></div>' +
         '<div class="a71-sig" id="a71Sig"></div>' +
         '<div class="a71-card tight">' +
-          '<div class="a71-h"><h2>3:4 그리드 안전 규칙</h2><span class="right">빌드 129</span></div>' +
+          '<div class="a71-h"><h2>3:4 그리드 안전 규칙</h2><span class="right">빌드 130</span></div>' +
           '<ul class="a71-cnrule">' +
             "<li><b>좌우 안전 여백</b> — 글자는 x 150~930 안쪽에만. 그리드에서 잘려도 남습니다.</li>" +
             "<li><b>표지 제목 2줄 이내</b> — 길면 글자 크기가 줄고, 말줄임으로 자르지 않습니다.</li>" +
@@ -22747,7 +22747,7 @@ var AiriaMp4 = (function(){
      ========================================================================== */
   (function(){
     "use strict";
-    var BUILD = 129;
+    var BUILD = 130;
     function $(id){ return document.getElementById(id); }
     function weekday(d){ return ["일","월","화","수","목","금","토"][d.getDay()]; }
     function dateText(){
