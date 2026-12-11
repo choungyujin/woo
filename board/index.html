@@ -6,7 +6,7 @@
 <meta name="robots" content="noindex, nofollow">
 <title>아리아 소셜보드</title>
 <meta name="application-name" content="아리아 소셜보드">
-<meta name="theme-color" content="#F7F7F5">
+<meta name="theme-color" content="#EEF2F7">
 <meta name="color-scheme" content="light">
 <!-- 홈 화면 설치형 웹앱(PWA) -->
 <link rel="manifest" href="./manifest.webmanifest">
@@ -2899,6 +2899,304 @@
     .a71-ytminirow{grid-template-columns:36px 1fr 52px; gap:6px}
   }
 
+  /* ==========================================================================
+     빌드 152 — 매트 화이트 세라믹 리디자인 (유진님 지시, 2026-12-11)
+       · 미니앱(work/task-order-miniapp)과 같은 톤으로 통일:
+         매트 화이트 세라믹 바탕 #eef2f7 · 카드 #f6f7fa · 오목/볼록 뉴모피즘 그림자
+         · 3색 파스텔 스퀴클 블록 #bddcff · #ffd2c4 · #e0d3f7 · 깔끔한 검은 칩 #1b1f27
+         · 둥근 모서리 22~26px · 목록·카드뉴스 맨 아래가 잘리지 않게 하단 여백 넉넉히
+       · 클래스 이름·마크업·데이터는 하나도 바꾸지 않고 겉(색·그림자·모서리)만 갈아입힌다.
+     ========================================================================== */
+  :root{
+    --a-bg:#eef2f7; --a-bg2:#e9eef5; --a-card:#f6f7fa;
+    --a-ink:#1b1f27; --a-ink2:#39404c; --a-muted:#737b89; --a-faint:#9aa2b0;
+    --a-line:transparent; --a-line2:rgba(173,186,204,.28);
+    --a-coral:#cf7757; --a-coral-soft:#ffe3d7;
+    --a-lav:#8a76cf; --a-lav-soft:#ece5fa;
+    --a-char:#1b1f27; --a-ok:#2f7d5e; --a-ok-bg:#dcefe4;
+    --a-warn:#94600f; --a-warn-bg:#fbeed6; --a-danger:#bc4237; --a-danger-bg:#fbe2de;
+    --a-r:24px; --a-r-sm:15px;
+    --c-bg:#eef2f7; --c-surface:#f6f7fa; --c-inset:#e8edf5;
+    --c-blue:#bddcff; --c-peach:#ffd2c4; --c-lilac:#e0d3f7; --c-ink:#1b1f27;
+    --c-out:8px 9px 20px rgba(173,187,206,.34), -7px -7px 17px rgba(255,255,255,.96);
+    --c-out-sm:5px 5px 12px rgba(173,187,206,.30), -4px -4px 11px rgba(255,255,255,.94);
+    --c-in:inset 3px 3px 8px rgba(173,187,206,.32), inset -3px -3px 8px rgba(255,255,255,.95);
+  }
+  html{background:#eef2f7}
+  body:not(.locked){
+    background:
+      radial-gradient(46% 30% at 92% -4%, rgba(255,210,196,.42), rgba(255,210,196,0) 72%),
+      radial-gradient(44% 28% at 2% 22%, rgba(189,220,255,.38), rgba(189,220,255,0) 74%),
+      radial-gradient(52% 34% at 82% 106%, rgba(224,211,247,.38), rgba(224,211,247,0) 76%),
+      #eef2f7;
+    background-attachment:fixed;
+  }
+  #v71App{
+    background:transparent; padding:0 0 132px;
+    font-family:"Pretendard",-apple-system,BlinkMacSystemFont,system-ui,"Apple SD Gothic Neo","Malgun Gothic",sans-serif;
+  }
+
+  /* ---------- 상단 ---------- */
+  .a71-top{
+    background:rgba(238,242,247,.90); border-bottom:0;
+    box-shadow:0 14px 24px -22px rgba(120,138,164,.85); padding:13px 16px 12px;
+  }
+  .a71-logo{
+    width:32px; height:32px; border-radius:11px; background:var(--c-ink); color:#fff;
+    box-shadow:0 7px 16px -8px rgba(27,31,39,.62), inset 0 1px 0 rgba(255,255,255,.16);
+  }
+  #v71App .a71-logo{
+    display:grid; place-items:center; color:#fff; font-size:13.5px; font-weight:800; letter-spacing:0;
+  }
+  .a71-brand b{font-size:15.5px; letter-spacing:-.03em}
+  .a71-brand span{color:var(--c-muted); font-weight:700}
+  .a71-topbtns{gap:8px; align-items:center}
+  .a71-topbtns button{
+    width:34px; height:34px; padding:0; border:0; border-radius:50%;
+    display:inline-flex; align-items:center; justify-content:center;
+    background:var(--c-surface); box-shadow:var(--c-out-sm); font-size:13px; color:var(--c-ink2);
+  }
+  .a71-topbtns button:active{background:var(--c-inset); box-shadow:var(--c-in)}
+  .a71-build{
+    border:0; background:var(--c-surface); box-shadow:var(--c-in); color:var(--c-muted);
+    border-radius:999px; padding:8px 12px; align-self:center;
+  }
+
+  /* ---------- 탭 ---------- */
+  .a71-tabs{
+    top:57px; background:rgba(238,242,247,.92); border-bottom:0; padding:11px 16px 12px; gap:8px;
+  }
+  .a71-tab{
+    border:0; background:var(--c-surface); box-shadow:var(--c-out-sm);
+    color:var(--c-ink2); padding:9px 14px; font-size:12.5px;
+  }
+  .a71-tab:active{background:var(--c-inset); box-shadow:var(--c-in)}
+  .a71-tab[aria-selected="true"]{
+    background:var(--c-ink); color:#fff;
+    box-shadow:0 10px 20px -12px rgba(27,31,39,.72), inset 0 1px 0 rgba(255,255,255,.14);
+  }
+
+  /* ---------- 요약 (KPI 3색 파스텔 블록) ---------- */
+  .a71-sum{padding:16px 16px 4px}
+  .a71-kpis{gap:9px}
+  .a71-kpi{
+    border:0; background:var(--c-surface); box-shadow:var(--c-out-sm);
+    border-radius:22px; padding:13px 13px 12px;
+  }
+  .a71-kpi:nth-child(1){background:linear-gradient(158deg,#d4e9ff,#bddcff); box-shadow:0 12px 24px -18px rgba(120,160,210,.85)}
+  .a71-kpi:nth-child(2){background:linear-gradient(158deg,#ffe3d9,#ffd2c4); box-shadow:0 12px 24px -18px rgba(208,150,120,.8)}
+  .a71-kpi:nth-child(3){background:linear-gradient(158deg,#ede5fb,#e0d3f7); box-shadow:0 12px 24px -18px rgba(150,125,205,.75)}
+  .a71-kpi .k{color:rgba(27,31,39,.60)}
+  .a71-kpi .v{color:#1b1f27}
+  .a71-kpi .d{color:rgba(27,31,39,.55)}
+  .a71-kpi .d.up{color:#1f6b4d} .a71-kpi .d.down{color:#a93a2f} .a71-kpi .d.pend{color:#8a5a10}
+
+  .a71-chartcard, .a71-ytcard{
+    border:0; background:var(--c-surface); box-shadow:var(--c-out);
+    border-radius:26px; padding:16px 15px 14px;
+  }
+  .a71-chartcard h3{font-size:13.5px}
+  .a71-legend span{color:var(--c-muted)}
+  .a71-tablecard{
+    border:0; background:var(--c-surface); box-shadow:var(--c-out);
+    border-radius:26px; padding:6px 2px 6px; overflow:hidden;
+  }
+  .a71-tablecard th{border-bottom:1px solid var(--a-line2)}
+  .a71-tablecard td{border-bottom:1px solid var(--a-line2)}
+  .a71-pend{background:#ffe3d7; color:#a5563a}
+
+  /* ---------- 패널 · 카드 ---------- */
+  .a71-panel{padding:16px 16px 34px}
+  .a71-card{
+    border:0; background:var(--c-surface); box-shadow:var(--c-out);
+    border-radius:24px; padding:16px 15px; margin-bottom:12px;
+  }
+  .a71-card.tight{padding:15px 15px}
+  .a71-h h2{font-size:16.5px; letter-spacing:-.03em}
+  .a71-h .n{color:var(--a-coral)}
+  .a71-sec{margin:20px 0 9px}
+  .a71-sec h2{font-size:15px; letter-spacing:-.02em}
+  .a71-sec span{color:var(--c-muted)}
+  .a71-note{color:var(--c-muted)}
+
+  /* ---------- 버튼 · 칩 ---------- */
+  .a71-btn{
+    border:0; background:var(--c-surface); box-shadow:var(--c-out-sm);
+    border-radius:16px; padding:11px 14px; color:var(--c-ink);
+  }
+  .a71-btn:active{background:var(--c-inset); box-shadow:var(--c-in)}
+  .a71-btn.solid, .a71-btn.coral{
+    background:var(--c-ink); color:#fff;
+    box-shadow:0 10px 20px -12px rgba(27,31,39,.72), inset 0 1px 0 rgba(255,255,255,.14);
+  }
+  .a71-btn.solid:active, .a71-btn.coral:active{background:#12151c; box-shadow:0 4px 10px -8px rgba(27,31,39,.7)}
+  .a71-btn.cardnews{
+    background:linear-gradient(158deg,#efe8fc,#e0d3f7); color:#463a6e;
+    box-shadow:0 9px 18px -14px rgba(130,110,195,.8);
+  }
+  .a71-btn.cardnews:active{background:linear-gradient(158deg,#e7ddf9,#d7c7f4)}
+  .a71-btn.ghost{background:transparent; box-shadow:none; border:1px solid var(--a-line2)}
+  .a71-btn.sm{padding:8px 11px; border-radius:12px}
+
+  .a71-chiprow{gap:7px}
+  .a71-chip{
+    border:0; background:var(--c-surface); box-shadow:var(--c-out-sm);
+    color:var(--c-ink2); padding:8px 13px;
+  }
+  .a71-chip:active{background:var(--c-inset); box-shadow:var(--c-in)}
+  .a71-chip[aria-pressed="true"]{
+    background:var(--c-ink); color:#fff; box-shadow:0 8px 16px -11px rgba(27,31,39,.75);
+  }
+  .a71-chip.tag{background:linear-gradient(158deg,#f0eafa,#e0d3f7); color:#4b3d73; box-shadow:none}
+
+  /* ---------- 오늘의 패키지 ---------- */
+  .a71-pkgswitch{gap:8px}
+  .a71-pkgbtn{
+    border:0; background:var(--c-surface); box-shadow:var(--c-out-sm); border-radius:16px;
+    padding:10px 6px; color:var(--c-ink2);
+  }
+  .a71-pkgbtn[aria-selected="true"]{
+    background:var(--c-ink); color:#fff;
+    box-shadow:0 10px 20px -14px rgba(27,31,39,.78), inset 0 1px 0 rgba(255,255,255,.14);
+  }
+  .a71-cover{border:0; border-radius:20px; background:var(--c-inset); box-shadow:var(--c-in)}
+  .a71-coverfoot{display:grid; grid-template-columns:repeat(2, minmax(0,1fr)); gap:8px}
+  .a71-coverfoot .a71-btn{flex:none; width:100%}
+  .a71-cover .badge{background:rgba(27,31,39,.64)}
+  .a71-slots{gap:7px}
+  .a71-slot{
+    border:0; background:var(--c-inset); box-shadow:var(--c-in); border-radius:16px; color:var(--c-ink2);
+  }
+  .a71-slot.done{background:linear-gradient(158deg,#e7f4ee,#d7ece2); box-shadow:none; color:var(--a-ok)}
+  .a71-banner{border:0; background:var(--c-inset); box-shadow:var(--c-in); border-radius:20px}
+  .a71-banner .t em{background:#ffe3d7; color:#a7583c}
+  .a71-toggle input{accent-color:var(--c-ink)}
+  .a71-topic{border:1px dashed rgba(138,118,207,.45); background:rgba(224,211,247,.30); border-radius:18px}
+  .a71-topic b{color:#332b52}
+
+  /* ---------- 사진함 · 스튜디오 ---------- */
+  .a71-grid{gap:9px}
+  .a71-thumb{
+    border:0; border-radius:20px; background:#fff; box-shadow:var(--c-out-sm); overflow:hidden;
+  }
+  .a71-thumb.sel{box-shadow:0 0 0 2px rgba(27,31,39,.42), var(--c-out-sm)}
+  .a71-thumb .pick{background:rgba(27,31,39,.78)}
+  .a71-sigcard{border:0; border-radius:24px; background:var(--c-surface); box-shadow:var(--c-out)}
+  .a71-sigcard .head em{background:#ffe3d7; color:#a7583c}
+  .a71-sigcard .shots img{border:0; border-radius:10px; box-shadow:0 6px 14px -10px rgba(90,105,130,.7)}
+
+  /* ---------- 봇가드 ---------- */
+  .a71-guard{border:0; background:var(--c-surface); box-shadow:var(--c-out-sm); border-radius:22px; padding:14px}
+  .a71-guard.safe{background:linear-gradient(158deg,#e9f5f0,#dcefe4); box-shadow:none}
+  .a71-guard.warn{background:linear-gradient(158deg,#fdf2e4,#fbeed6); box-shadow:none}
+  .a71-guard.stop{background:linear-gradient(158deg,#fdeae6,#fbe2de); box-shadow:none}
+  .a71-guard .metrics div{background:rgba(255,255,255,.62); border:0; border-radius:14px}
+  .a71-guard .state{background:rgba(255,255,255,.85); border:0; box-shadow:var(--c-out-sm)}
+  .a71-gauge{background:rgba(27,31,39,.08)}
+
+  /* ---------- 선댓글 · 대댓글 ---------- */
+  .a71-target{border:0; background:var(--c-surface); box-shadow:var(--c-out); border-radius:24px; padding:15px 14px; margin-bottom:12px}
+  .a71-pf{border:0; background:var(--c-inset); color:var(--c-ink2)}
+  .a71-pf.threads{background:#e7ebf1; color:#1b1f27}
+  .a71-pf.instagram{background:#ffe0ea; color:#a03a5d}
+  .a71-pf.youtube{background:#ffded8; color:#a8442f}
+  .a71-opt{
+    border:0; background:var(--c-surface); box-shadow:var(--c-out-sm);
+    border-radius:18px; padding:12px 13px;
+  }
+  .a71-opt:active{background:var(--c-inset); box-shadow:var(--c-in)}
+  .a71-opt .ol{background:#d9e9ff; color:#33587e}
+  .a71-opt .oc{color:var(--c-faint)}
+  .a71-opt.used{background:linear-gradient(158deg,#e7f4ee,#d7ece2); box-shadow:none}
+  .a71-qitem{border:0; background:var(--c-surface); box-shadow:var(--c-out-sm); border-radius:20px; padding:13px}
+  .a71-cands{border:0; background:var(--c-surface); box-shadow:var(--c-out-sm); border-radius:20px}
+  .a71-cand{background:transparent; border-top:1px solid var(--a-line2)}
+  .a71-cand:first-of-type{border-top:0}
+  .a71-cand:active{background:rgba(224,211,247,.35)}
+  .a71-cand[aria-pressed="true"]{
+    background:linear-gradient(90deg, rgba(224,211,247,.62), rgba(224,211,247,0));
+    box-shadow:inset 3px 0 0 #8a76cf;
+  }
+  .a71-cand[aria-pressed="true"] em{color:#5c4b9c}
+  .a71-cand[aria-pressed="true"] b{color:#2f2751}
+  .a71-candpub, .a71-pubbadge, .a71-pubflag{background:#ffe3d7; color:#a7583c; border:0}
+  .a71-unpub{border:0; background:#ffe3d7; color:#a7583c}
+  .a71-donechip{background:#dcefe4; color:#2f7d5e}
+  .a71-combo .a71-comborow.on{background:rgba(224,211,247,.4)}
+  .a71-combo .a71-comborow.on em{color:#5c4b9c}
+
+  /* ---------- 유튜브 카드 ---------- */
+  .a71-ytstats{gap:8px}
+  .a71-ytstat{border:0; background:var(--c-inset); box-shadow:var(--c-in); border-radius:16px}
+  .a71-ytstats > .a71-ytstat:nth-child(1){background:linear-gradient(158deg,#d9ebff,#bddcff); box-shadow:none}
+  .a71-ytstats > .a71-ytstat:nth-child(2){background:linear-gradient(158deg,#ffe5db,#ffd2c4); box-shadow:none}
+  .a71-ytstats > .a71-ytstat:nth-child(3){background:linear-gradient(158deg,#ede5fb,#e0d3f7); box-shadow:none}
+  .a71-ytstat .k{color:rgba(27,31,39,.60)}
+  .a71-ytstat .d{color:rgba(27,31,39,.55)}
+  .a71-ytminirow .tr, .a71-ytvid .tr, .a71-ypprow .tr{background:rgba(27,31,39,.08)}
+  .a71-yppblk{border:0; background:var(--c-inset); box-shadow:var(--c-in); border-radius:16px}
+  .a71-yppblk.fan{background:rgba(224,211,247,.30); box-shadow:none; border:1px dashed rgba(138,118,207,.35)}
+
+  /* ---------- 프로필 가이드 · Meta 전략 카드 ---------- */
+  .a71-pg{border:0; background:var(--c-surface); box-shadow:var(--c-out); border-radius:26px; padding:16px 15px}
+  .a71-pgbio{
+    background:linear-gradient(158deg,#f1ebfc,#e0d3f7); border:0; border-radius:18px; color:#2f2751;
+  }
+  .a71-mgoal{
+    border-left:3px solid var(--a-coral);
+    background:linear-gradient(90deg,#ffe3d7, rgba(255,227,215,.30)); border-radius:0 14px 14px 0;
+  }
+  .a71-mtime{border:0; background:var(--c-inset); box-shadow:var(--c-in); border-radius:16px}
+  .a71-mtime.peak{background:linear-gradient(158deg,#ede5fb,#e0d3f7); box-shadow:none}
+  .a71-mtime b{color:#2f2751}
+  .a71-mtime .k, .a71-mtime em{color:rgba(27,31,39,.55)}
+  .a71-mfunnel{border:0; background:linear-gradient(158deg,#ffe8de,#ffd2c4); border-radius:18px}
+  .a71-mbio{border:0; background:var(--c-inset); box-shadow:var(--c-in); border-radius:18px}
+  .a71-mbio .lb{background:#fff; border-color:rgba(138,118,207,.30)}
+  .a71-mreply{border:0; background:rgba(224,211,247,.38); border-radius:16px}
+  .a71-mreply .lb{background:#fff; border-color:rgba(138,118,207,.28)}
+  .a71-mlaunch{border:0; background:#fbeed6; border-radius:14px}
+  .a71-fr{border:0; background:var(--c-inset); box-shadow:var(--c-in); border-radius:18px}
+  .a71-fr.none{background:transparent; box-shadow:none; border:1px dashed var(--a-line2)}
+  .a71-mtgt{border:0; background:var(--c-inset); box-shadow:var(--c-in); border-radius:14px}
+  .a71-mtgt.now{background:linear-gradient(158deg,#ffe8de,#ffd2c4); box-shadow:none}
+  .a71-mtgt em{color:var(--c-muted)}
+  .a71-axis .bar{background:rgba(27,31,39,.08)}
+  .a71-axis .bar i{background:linear-gradient(90deg,#8a76cf,#bddcff)}
+
+  /* ---------- 옮겨 온 기존 블록(영상 스튜디오 · 관리)도 같은 톤으로 ---------- */
+  #v71App .sx-card, #v71App .wp-card, #v71App .sx-more, #v71App .pick-card,
+  #v71App .block, #v71App .ota-card{
+    background:var(--c-surface) !important; border:0 !important;
+    border-radius:24px !important; box-shadow:var(--c-out-sm) !important;
+  }
+  #v71App .btn, #v71App .mini{
+    background:var(--c-surface) !important; border:0 !important; color:var(--c-ink) !important;
+    border-radius:14px !important; box-shadow:var(--c-out-sm) !important;
+  }
+  #v71App .btn.primary, #v71App .btn.up{background:var(--c-ink) !important; color:#fff !important}
+  #v71App .pseg{background:var(--c-inset) !important; border:0 !important; border-radius:16px !important; box-shadow:var(--c-in) !important}
+  #v71App .pseg[aria-selected="true"]{background:var(--c-surface) !important; box-shadow:0 0 0 1.5px rgba(27,31,39,.55) !important}
+  #v71App .up-filter .upf{background:var(--c-surface) !important; border:0 !important; box-shadow:var(--c-out-sm) !important}
+  #v71App .up-filter .upf.on{background:var(--c-ink) !important; color:#fff !important; box-shadow:none !important}
+  #v71App .sx-field select, #v71App .sx-field input, #v71App .sort{
+    background:var(--c-inset) !important; border:0 !important; box-shadow:var(--c-in) !important; border-radius:14px !important;
+  }
+  #v71App .idea-list li, #v71App .idea-list .idea{
+    background:var(--c-surface) !important; border:0 !important; border-radius:16px !important; box-shadow:var(--c-out-sm) !important;
+  }
+  #v71App .v16-scenes, #v71App .share-edit, #v71App .vid-out, #v71App .th-scenes{
+    background:var(--c-inset) !important; border:0 !important; border-radius:16px !important;
+  }
+  #v71App pre{background:var(--c-inset); border:0; border-radius:14px}
+  #v71App .sx-n{background:var(--c-ink)}
+  #v71App .a71-fold{border:0; background:var(--c-surface); box-shadow:var(--c-out-sm); border-radius:20px}
+  #v71App .kv div{border-bottom:1px solid var(--a-line2)}
+
+  /* ---------- 토스트 ---------- */
+  #a71Toast{background:var(--c-ink); box-shadow:0 18px 36px -18px rgba(27,31,39,.75)}
+  #a71Toast .a71-toast-act{background:var(--c-surface); color:var(--c-ink); box-shadow:var(--c-out-sm)}
+
 </style>
 </head>
 <body class="locked">
@@ -2960,7 +3258,7 @@
       </div>
     </div>
     <div class="a71-topbtns">
-      <span class="a71-build" id="a71Build">빌드 151</span>
+      <span class="a71-build" id="a71Build">빌드 152</span>
       <button id="a71Refresh" type="button" title="암호화된 최신 데이터를 다시 불러옵니다">↻</button>
       <button id="a71Lock" type="button" title="지금 잠그기">🔒</button>
     </div>
@@ -3032,7 +3330,7 @@
 
   <section class="a71-panel" data-p="manage" role="tabpanel" aria-label="관리">
     <div id="a71Manage"></div>
-    <div class="a71-sec"><h2>⚙️ 앱 · 알림 · 데이터</h2><span>빌드 151</span></div>
+    <div class="a71-sec"><h2>⚙️ 앱 · 알림 · 데이터</h2><span>빌드 152</span></div>
     <div id="a71ManageHost"></div>
   </section>
 
@@ -16874,7 +17172,7 @@ var AiriaMp4 = (function(){
   var OTA_BODY_URL = "https://raw.githubusercontent.com/choungyujin/woo/master/board/app.enc.json";
   var OTA_PIN = "099900";
   var OTA_APP_VERSION = "1.10";
-  var OTA_APP_BUILD = 151;
+  var OTA_APP_BUILD = 152;
   var OTA_TIMEOUT = 5000;          /* 버전 확인: 비차단 5초 */
   var OTA_BODY_TIMEOUT = 90000;    /* 본문 내려받기 */
   var OTA_CHUNK = 192 * 1024;      /* 저장 청크(원본 바이트) */
@@ -19775,7 +20073,7 @@ var AiriaMp4 = (function(){
      ========================================================================== */
   (function(){
     "use strict";
-    var BUILD = 151;   /* 화면 배지 — app_version.py 의 APP_BUILD 를 따라간다 */
+    var BUILD = 152;   /* 화면 배지 — app_version.py 의 APP_BUILD 를 따라간다 */
     var KEY = "arisia949_v71_v1";
     var TABS = ["package", "threads", "insta", "reels", "youtube", "studio", "gallery", "quick", "reply", "manage"];
     var CH = ["threads", "feed", "reels", "shorts"];
@@ -21047,9 +21345,9 @@ var AiriaMp4 = (function(){
         } else {
           chart.innerHTML = lineChart(dated);
           if(leg) leg.innerHTML =
-            '<span><i style="background:#E8664A"></i>인스타 팔로워</span>' +
-            '<span><i style="background:#8B7BD8"></i>스레드 팔로워</span>' +
-            '<span style="color:#9C9CA6">선마다 저마다의 범위로 그렸어요</span>';
+            '<span><i style="background:#cf7757"></i>인스타 팔로워</span>' +
+            '<span><i style="background:#8a76cf"></i>스레드 팔로워</span>' +
+            '<span style="color:#9aa2b0">선마다 저마다의 범위로 그렸어요</span>';
         }
         var sub = $("a71ChartSub");
         if(sub){
@@ -21089,8 +21387,8 @@ var AiriaMp4 = (function(){
     function lineChart(rows){
       var W = 690, H = 220, padL = 56, padR = 18, padT = 16, padB = 30;
       var series = [
-        { key: "igFollowers", color: "#E8664A", label: "인스타" },
-        { key: "thFollowers", color: "#8B7BD8", label: "스레드" }
+        { key: "igFollowers", color: "#cf7757", label: "인스타" },
+        { key: "thFollowers", color: "#8a76cf", label: "스레드" }
       ];
       var usable = series.filter(function(sr){
         var n = 0;
@@ -21110,7 +21408,7 @@ var AiriaMp4 = (function(){
       var out = '<svg viewBox="0 0 ' + W + " " + H + '" preserveAspectRatio="none" role="img" aria-label="성장 추이">';
       for(var gy = 0; gy <= 3; gy++){
         var yy = padT + (H - padT - padB) * gy / 3;
-        out += '<line x1="' + padL + '" y1="' + yy.toFixed(1) + '" x2="' + (W - padR) + '" y2="' + yy.toFixed(1) + '" stroke="#EFEEEA" stroke-width="1"/>';
+        out += '<line x1="' + padL + '" y1="' + yy.toFixed(1) + '" x2="' + (W - padR) + '" y2="' + yy.toFixed(1) + '" stroke="#E3E9F1" stroke-width="1"/>';
       }
       usable.forEach(function(sr){
         var d = "", pen = false;
@@ -21456,7 +21754,7 @@ var AiriaMp4 = (function(){
       var rules = (g && Array.isArray(g.threadRules)) ? g.threadRules : [];
       if(!rules.length) return "";
       return '<div class="a71-card tight" id="a71ThreadRules">' +
-          '<div class="a71-h"><h2>스레드 글 규칙</h2><span class="right">빌드 151</span></div>' +
+          '<div class="a71-h"><h2>스레드 글 규칙</h2><span class="right">빌드 152</span></div>' +
           '<ul class="a71-cnrule">' + rules.map(function(x){ return "<li>" + esc(String(x)) + "</li>"; }).join("") + "</ul>" +
           '<p class="a71-note">본문 끝 #해시태그는 붙이지 않습니다 — 스레드 주제는 <b>1개</b>만. <b>[바로 열기]</b>를 누르면 본문과 공식 주제가 함께 채워진 작성 창이 열립니다. 아래 배지가 이 대본의 주제예요.</p>' +
         "</div>";
@@ -21561,7 +21859,7 @@ var AiriaMp4 = (function(){
             '<p class="a71-note" style="margin:-2px 0 8px">' + esc(String(it.title || "")) +
               ((String(it.group) === "mongle" && String(it.title || "").indexOf("몽글노트") >= 0) ? "" : " · " + esc(String(it.group) === "mongle" ? "몽글노트" : "일상")) +
               (ch === "threads" && sc.series ? " · " + esc(String(sc.series)) : "") +
-              (ch === "threads" && sc.postTime ? ' · <b style="color:#E8664A">추천 ' + esc(String(sc.postTime)) + "</b>" : "") + "</p>" +
+              (ch === "threads" && sc.postTime ? ' · <b style="color:#cf7757">추천 ' + esc(String(sc.postTime)) + "</b>" : "") + "</p>" +
             '<div class="a71-script">' + esc(bodyOf(it, ch)) + "</div>" +
             (ch !== "threads" && sc.cta && nl(bodyOf(it, ch)).indexOf(nl(sc.cta)) < 0 ? '<p class="a71-note" style="margin-top:8px">마무리 · ' + esc(nl(sc.cta)) + "</p>" : "") +
             (ch === "shorts" || ch === "reels" ? '<p class="a71-note" style="margin-top:6px">BGM · ' + esc(bgmLabelOf(it)) + "</p>" : "") +
@@ -21662,7 +21960,7 @@ var AiriaMp4 = (function(){
         '<div class="a71-sec"><h2>몽글 매거진 · 4장</h2><span>1080×1350</span></div>' +
         '<div class="a71-sig" id="a71Sig"></div>' +
         '<div class="a71-card tight">' +
-          '<div class="a71-h"><h2>3:4 그리드 안전 규칙</h2><span class="right">빌드 151</span></div>' +
+          '<div class="a71-h"><h2>3:4 그리드 안전 규칙</h2><span class="right">빌드 152</span></div>' +
           '<ul class="a71-cnrule">' +
             "<li><b>좌우 안전 여백</b> — 글자는 x 150~930 안쪽에만. 그리드에서 잘려도 남습니다.</li>" +
             "<li><b>표지 제목 2줄 이내</b> — 길면 글자 크기가 줄고, 말줄임으로 자르지 않습니다.</li>" +
@@ -22170,7 +22468,7 @@ var AiriaMp4 = (function(){
         (it ?
           '<div class="a71-target" data-qid="' + esc(it.id) + '">' +
             '<div class="who"><span class="a71-pf ' + esc(it.platform) + '">' + esc(it.platform === "youtube" ? "유튜브" : (it.platform === "instagram" ? "인스타" : "스레드")) + "</span>" +
-              esc(atName(it.handle)) + '<span style="margin-left:auto;font-size:11px;color:#767680;font-weight:700">' + esc(it.tone || "") + "</span></div>" +
+              esc(atName(it.handle)) + '<span style="margin-left:auto;font-size:11px;color:#737b89;font-weight:700">' + esc(it.tone || "") + "</span></div>" +
             '<div class="sum">' + esc(nl(it.summary || "")) + "</div>" +
             '<div class="why">' + esc(nl(String(it.why || "")).slice(0, 220)) + "</div>" +
           "</div>" +
@@ -23018,7 +23316,7 @@ var AiriaMp4 = (function(){
      ========================================================================== */
   (function(){
     "use strict";
-    var BUILD = 151;
+    var BUILD = 152;
     function $(id){ return document.getElementById(id); }
     function weekday(d){ return ["일","월","화","수","목","금","토"][d.getDay()]; }
     function dateText(){
