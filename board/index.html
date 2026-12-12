@@ -21895,7 +21895,7 @@ var AiriaMp4 = (function(){
       /* 표지(4:5)는 인스타 피드 후보의 사진·훅으로, 아래 대본은 지금 채널의 독립 대본으로 */
       var feedIt = candIdea("feed", S.pkgIdx || 0) || it;
       var ph = photoOf(feedIt);
-      var tagChips = tagChipsHtml(it, S.chan || "threads");
+      var tagChips = tagChipsHtml(it, S.chan || "threads", "share");   /* 빌드 156 — 패키지 카드는 [바로 올리기] 기준 안내 */
       var body = bodyOf(it, S.chan || "threads");
       var hook = hookOf(it, S.chan || "threads");
       var chBtns = CH.map(function(c){
@@ -21928,7 +21928,6 @@ var AiriaMp4 = (function(){
           "</div>" +
           '<div class="a71-coverfoot">' +
             '<button class="a71-btn sm" type="button" id="a71SaveCover">사진 저장</button>' +
-            '<button class="a71-btn solid sm" type="button" id="a71CopyCover">사진 복사</button>' +
             '<button class="a71-btn sm" type="button" id="a71SwapPhoto">내 사진으로 교체</button>' +
             '<button class="a71-btn sm" type="button" id="a71ShuffleDesign">디자인만</button>' +
           "</div>" +
@@ -21958,17 +21957,12 @@ var AiriaMp4 = (function(){
           '<div class="a71-chan">' + chBtns + "</div>" +
           '<div class="a71-script"><span class="hook">' + esc(hook) + "</span>" + esc(body) + "</div>" +
           tagChips +
-          '<div class="a71-btnrow" style="margin-top:11px">' +
-            '<button class="a71-btn solid phototext" type="button" id="a71CopyPhotoText" data-idea="' + esc(it.id) + '">사진+본문 한번에 복사</button>' +
+          /* 빌드 156 — 패키지 탭도 채널 카드와 같은 두 버튼만(유진님: "바로 올리기 하고 발행완료만 있으면 되지 않니") */
+          '<div class="a71-go" style="margin-top:11px">' +
+            '<button class="a71-btn solid phototext" type="button" id="a71ShareNow" data-idea="' + esc(it.id) + '">바로 올리기</button>' +
+            '<button class="a71-btn" type="button" id="a71Publish">✓ 발행 완료 · 다음</button>' +
           "</div>" +
-          '<div class="a71-btnrow" style="margin-top:6px">' +
-            '<button class="a71-btn coral phototext" type="button" id="a71ShareNow" data-idea="' + esc(it.id) + '">사진+본문 바로 올리기</button>' +
-          "</div>" +
-          '<div class="a71-btnrow" style="margin-top:6px">' +
-            '<button class="a71-btn" type="button" id="a71CopyScript" style="flex:1">원클릭 복사</button>' +
-            '<button class="a71-btn" type="button" id="a71OpenScript">' + ((S.chan || "threads") === "threads" ? "바로 열기 · 주제 자동" : "바로 열기") + '</button>' +
-          "</div>" +
-          ((S.chan || "threads") === "threads" ? '<p class="a71-note" style="margin:4px 0 0">🧵 [바로 열기] = 본문 + 공식 주제(<b>' + esc(threadTopicOf(it) || "—") + '</b>) 자동 입력 · 사진은 [사진+본문 한번에 복사]로 붙여 주세요.</p>' : "") +
+          ((S.chan || "threads") === "threads" ? '<p class="a71-note" style="margin:6px 0 0">🧵 공유 창에선 주제를 <b>' + esc(threadTopicOf(it) || "—") + '</b> 하나만 골라 주세요 · 올린 뒤 [✓ 발행 완료 · 다음]</p>' : "") +
         "</div>" +
 
         '<div class="a71-card tight">' +
@@ -21977,7 +21971,6 @@ var AiriaMp4 = (function(){
         "</div>" +
 
         '<div class="a71-actions">' +
-          '<button class="a71-btn coral full" type="button" id="a71Publish">✓ 발행 완료 · 다음 후보</button>' +
           '<button class="a71-btn" type="button" id="a71RefreshDesign">🎨 디자인 · 사진만 새로고침</button>' +
           '<button class="a71-btn ghost" type="button" id="a71NextPkg">다음 패키지 →</button>' +
         "</div>" +
