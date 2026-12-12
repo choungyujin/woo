@@ -21780,16 +21780,21 @@ var AiriaMp4 = (function(){
     }
     function todayItem(no){
       var rep = todayReplacedMap()[no];
-      if(rep){
+      if(rep && (!rep.d || rep.d === today()) && (!rep.base || rep.base === (function(){
+        var t = todaySet();
+        if(!t) return rep.base;
+        for(var i = 0; i < t.items.length; i++) if(String(t.items[i].no) === String(no)) return t.items[i].title || "";
+        return rep.base;
+      })())){
         var cp = {};
         for(var k in rep) cp[k] = rep[k];
         cp.no = no;
         cp.isNew = 1;
         return cp;
       }
-      var t = todaySet();
-      if(!t) return null;
-      for(var i = 0; i < t.items.length; i++) if(String(t.items[i].no) === String(no)) return t.items[i];
+      var t2 = todaySet();
+      if(!t2) return null;
+      for(var j = 0; j < t2.items.length; j++) if(String(t2.items[j].no) === String(no)) return t2.items[j];
       return null;
     }
     function todayPubN(){
@@ -23193,6 +23198,8 @@ var AiriaMp4 = (function(){
             var rep = {};
             for(var rk in next) rep[rk] = next[rk];
             rep.no = tdIt.no;                     /* 자리 번호는 그대로 */
+            rep.d = dk;                           /* 그날의 교체 — 날이 바뀌면 놓는다 */
+            rep.base = tdIt.title || "";          /* 원래 대본 지문 — 원본이 바뀌면 놓는다 */
             todayReplacedMap()[tno] = rep;
             todayUsedMap()[next.uid] = 1;
             if(!S.todayPub || typeof S.todayPub !== 'object') S.todayPub = {};
