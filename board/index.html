@@ -3158,6 +3158,10 @@
   .a71-mlaunch{border:0; background:#fbeed6; border-radius:14px}
   .a71-fr{border:0; background:var(--c-inset); box-shadow:var(--c-in); border-radius:18px}
   .a71-fr.none{background:transparent; box-shadow:none; border:1px dashed var(--a-line2)}
+  /* 빌드 155 — 카드 액션은 [바로 올리기] · [✓ 발행 완료 · 다음] 두 개만 (넓은 화면은 나란히, 폰은 세로로) */
+  .a71-go{display:grid; grid-template-columns:1fr 1fr; gap:8px; margin-top:12px}
+  .a71-go .a71-btn{width:100%; padding:13px 8px; white-space:nowrap; letter-spacing:-.03em}
+  @media (max-width:430px){ .a71-go{grid-template-columns:1fr} }
   .a71-mtgt{border:0; background:var(--c-inset); box-shadow:var(--c-in); border-radius:14px}
   .a71-mtgt.now{background:linear-gradient(158deg,#ffe8de,#ffd2c4); box-shadow:none}
   .a71-mtgt em{color:var(--c-muted)}
@@ -3258,7 +3262,7 @@
       </div>
     </div>
     <div class="a71-topbtns">
-      <span class="a71-build" id="a71Build">빌드 154</span>
+      <span class="a71-build" id="a71Build">빌드 155</span>
       <button id="a71Refresh" type="button" title="암호화된 최신 데이터를 다시 불러옵니다">↻</button>
       <button id="a71Lock" type="button" title="지금 잠그기">🔒</button>
     </div>
@@ -3330,7 +3334,7 @@
 
   <section class="a71-panel" data-p="manage" role="tabpanel" aria-label="관리">
     <div id="a71Manage"></div>
-    <div class="a71-sec"><h2>⚙️ 앱 · 알림 · 데이터</h2><span>빌드 154</span></div>
+    <div class="a71-sec"><h2>⚙️ 앱 · 알림 · 데이터</h2><span>빌드 155</span></div>
     <div id="a71ManageHost"></div>
   </section>
 
@@ -17304,7 +17308,7 @@ var AiriaMp4 = (function(){
   var OTA_BODY_URL = "https://raw.githubusercontent.com/choungyujin/woo/master/board/app.enc.json";
   var OTA_PIN = "099900";
   var OTA_APP_VERSION = "1.10";
-  var OTA_APP_BUILD = 154;
+  var OTA_APP_BUILD = 155;
   var OTA_TIMEOUT = 5000;          /* 버전 확인: 비차단 5초 */
   var OTA_BODY_TIMEOUT = 90000;    /* 본문 내려받기 */
   var OTA_CHUNK = 192 * 1024;      /* 저장 청크(원본 바이트) */
@@ -20206,7 +20210,7 @@ var AiriaMp4 = (function(){
      ========================================================================== */
   (function(){
     "use strict";
-    var BUILD = 154;   /* 화면 배지 — app_version.py 의 APP_BUILD 를 따라간다 */
+    var BUILD = 155;   /* 화면 배지 — app_version.py 의 APP_BUILD 를 따라간다 */
     var KEY = "arisia949_v71_v1";
     var TABS = ["package", "threads", "insta", "reels", "youtube", "studio", "gallery", "quick", "reply", "manage"];
     var CH = ["threads", "feed", "reels", "shorts"];
@@ -20451,17 +20455,22 @@ var AiriaMp4 = (function(){
     /* 빌드 113 — 스레드는 본문 끝 #해시태그를 쓰지 않는다. 스레드의 해시태그는 공식 ‘주제’ 하나뿐이고,
        # 글자로 여러 개 붙이면 나머지는 그냥 글자로 남아 글이 지저분해진다(유진님 12-02 20:18 지시).
        그래서 스레드에서는 해시태그 칩 대신 ‘주제 추가’ 배지를 그린다 — 복사되는 글에는 들어가지 않는다. */
-    function topicHtml(it, ch){
+    function topicHtml(it, ch, mode){
       var sc = scriptOf(it, ch) || {};
       var tp = String(sc.topic || (it && it.topic) || "").replace(/^#/, "").trim();
       if(!tp) return "";
-      /* 빌드 115 — [바로 열기]가 tag= 로 이 주제를 자동 입력한다(빌드 113의 ‘직접 골라 주세요’ 안내를 바꿈). */
+      /* 빌드 115 — [바로 열기]가 tag= 로 이 주제를 자동 입력한다(빌드 113의 ‘직접 골라 주세요’ 안내를 바꿈).
+         빌드 155 — 채널 카드는 [바로 올리기] = 공유 시트라 주제 칸이 없다. 그 카드에선 작성 창에서 주제를 고르는 안내를 쓴다. */
+      var note = (mode === "share")
+        ? '<span class="note"><b>[바로 올리기]</b>로 공유 창을 열고 스레드를 고르면 글이 그대로 들어가요 · 주제는 작성 창에서 <b>1개</b>만 골라 주세요</span>'
+        : '<span class="note">아래 <b>[바로 열기]</b>를 누르면 글과 이 주제가 함께 채워진 스레드 작성 창이 열려요 · 복사되는 글에는 들어가지 않아요</span>';
       return '<div class="a71-topic" data-topic="' + esc(tp) + '">' +
         '<span class="lb">공식 주제</span><b>' + esc(tp) + '</b>' +
-        '<span class="note">아래 <b>[바로 열기]</b>를 누르면 글과 이 주제가 함께 채워진 스레드 작성 창이 열려요 · 복사되는 글에는 들어가지 않아요</span>' +
+        note +
       "</div>";
     }
-    function tagChipsHtml(it, ch){
+    function tagChipsHtml(it, ch, mode){
+      if(ch === "threads") return topicHtml(it, ch, mode);
       if(ch === "threads") return topicHtml(it, ch);
       var tags = tagsOf(it, ch), tst = tagState(it, ch);
       var chips = tags.map(function(t){
@@ -21889,7 +21898,7 @@ var AiriaMp4 = (function(){
       return '<div class="a71-card tight" id="a71ThreadRules">' +
           '<div class="a71-h"><h2>스레드 글 규칙</h2><span class="right">빌드 154</span></div>' +
           '<ul class="a71-cnrule">' + rules.map(function(x){ return "<li>" + esc(String(x)) + "</li>"; }).join("") + "</ul>" +
-          '<p class="a71-note">본문 끝 #해시태그는 붙이지 않습니다 — 스레드 주제는 <b>1개</b>만. <b>[바로 열기]</b>를 누르면 본문과 공식 주제가 함께 채워진 작성 창이 열립니다. 아래 배지가 이 대본의 주제예요.</p>' +
+          '<p class="a71-note">본문 끝 #해시태그는 붙이지 않습니다 — 스레드 주제는 <b>1개</b>만. <b>[바로 올리기]</b>로 공유 창을 열고 스레드를 고르면 본문이 그대로 들어가고, 주제는 작성 창에서 골라 주세요. 아래 배지가 이 대본의 주제예요.</p>' +
         "</div>";
     }
     /* ---------------------------------------------------------------- 인스타 프로필·피드·발행 가이드 (빌드 93)
@@ -21951,8 +21960,7 @@ var AiriaMp4 = (function(){
       if(ch !== "feed" || !it) return "";
       return '<div class="a71-btnrow" style="margin:0 0 11px">' +
           '<button class="a71-btn cardnews sm wide" type="button" data-opencardnews="1" data-idea="' + esc(it.id) + '">🎨 이 대본 카드뉴스 4장 보기</button>' +
-        "</div>" +
-        '<p class="a71-note" style="margin:-4px 0 10px">피드 단컷 대신 카드뉴스 4장으로 올리려면 위 버튼을 눌러 주세요.</p>';
+        "</div>";
     }
     function renderChannel(tab){
       var chs = tab === "insta" ? ["feed"] : (tab === "reels" ? ["reels"] : (tab === "threads" ? ["threads"] : ["shorts"]));
@@ -21966,19 +21974,12 @@ var AiriaMp4 = (function(){
         if(!it){ html += '<div class="a71-card"><p class="a71-note">데이터를 기다리는 중이에요.</p></div>'; return; }
         var sc = scriptOf(it, ch) || {};
         var ph = photoOf(it);
+        /* 빌드 155 — 유진님 지시("태블릿도 지금 복잡해 바로올리기 하고 발행완료만 있어도 되지 않니"):
+           사진 저장·사진 복사·사진+본문 한번에 복사·사진+본문 바로 올리기·복사·바로 열기 를 걷어내고
+           카드 액션은 [바로 올리기] · [✓ 발행 완료 · 다음] 두 개만 남긴다. 사진은 글 위에 그대로 보인다. */
         var shot = (ch === "threads" || ch === "feed") && ph.src ?
           '<div style="margin:0 0 11px;border-radius:12px;overflow:hidden;border:1px solid var(--a-line)">' +
             '<img src="' + ph.src + '" alt="" style="display:block;width:100%;aspect-ratio:' + (ch === "threads" ? "4/3" : "4/5") + ';object-fit:cover">' +
-          "</div>" +
-          '<div class="a71-btnrow" style="margin:-3px 0 6px">' +
-            '<button class="a71-btn sm" type="button" data-savephoto="' + ch + '" style="flex:1">사진 저장</button>' +
-            '<button class="a71-btn sm" type="button" data-copyphoto="' + ch + '" style="flex:1">사진 복사</button>' +
-          "</div>" +
-          '<div class="a71-btnrow" style="margin:0 0 11px">' +
-            '<button class="a71-btn solid sm phototext" type="button" data-copyphototext="' + ch + '" data-idea="' + esc(it.id) + '">사진+본문 한번에 복사</button>' +
-          "</div>" +
-          '<div class="a71-btnrow" style="margin:0 0 11px">' +
-            '<button class="a71-btn coral sm phototext" type="button" data-sharenow="' + ch + '" data-idea="' + esc(it.id) + '">사진+본문 바로 올리기</button>' +
           "</div>" : "";
         html += candBarHtml(ch);
         html +=
@@ -21996,16 +21997,15 @@ var AiriaMp4 = (function(){
             '<div class="a71-script">' + esc(bodyOf(it, ch)) + "</div>" +
             (ch !== "threads" && sc.cta && nl(bodyOf(it, ch)).indexOf(nl(sc.cta)) < 0 ? '<p class="a71-note" style="margin-top:8px">마무리 · ' + esc(nl(sc.cta)) + "</p>" : "") +
             (ch === "shorts" || ch === "reels" ? '<p class="a71-note" style="margin-top:6px">BGM · ' + esc(bgmLabelOf(it)) + "</p>" : "") +
-            tagChipsHtml(it, ch) +
+            tagChipsHtml(it, ch, "share") +
             firstReplyHtml(it, ch) +
-            '<div class="a71-btnrow" style="margin-top:10px">' +
-              '<button class="a71-btn solid sm" type="button" data-copych="' + ch + '" style="flex:1">복사</button>' +
-              '<button class="a71-btn sm" type="button" data-opench="' + ch + '">' + (ch === "threads" ? "바로 열기 · 주제 자동" : "바로 열기") + '</button>' +
+            '<div class="a71-go">' +
+              ((ch === "threads" || ch === "feed")
+                ? '<button class="a71-btn coral" type="button" data-sharenow="' + ch + '" data-idea="' + esc(it.id) + '">바로 올리기</button>'
+                : '<button class="a71-btn coral" type="button" data-gotext="' + ch + '" data-idea="' + esc(it.id) + '">바로 올리기</button>') +
+              '<button class="a71-btn" type="button" data-pubdone="' + ch + '" data-idea="' + esc(it.id) + '">✓ 발행 완료 · 다음</button>' +
             "</div>" +
-            (ch === "threads" ? '<p class="a71-note" style="margin:6px 0 0">🧵 [바로 열기] = 본문 + 공식 주제(<b>' + esc(threadTopicOf(it) || "—") + '</b>) 자동 입력 · 사진은 [사진 복사]로 복사해 작성 창에 붙여넣으면 돼요. [사진+본문 바로 올리기]는 공유 시트라 주제 칸이 없어요.</p>' : "") +
-            '<div class="a71-btnrow" style="margin-top:6px">' +
-              '<button class="a71-btn coral sm wide" type="button" data-pubdone="' + ch + '" data-idea="' + esc(it.id) + '">✓ 발행 완료 · 다음</button>' +
-            "</div>" +
+            (ch === "threads" ? '<p class="a71-note" style="margin:7px 0 0">공유 창에서 스레드를 고르고, 주제는 <b>' + esc(threadTopicOf(it) || "—") + '</b>로 달아 주세요</p>' : "") +
           "</div>";
       });
       var pf = tab === "threads" ? "threads" : (tab === "youtube" ? "youtube" : "instagram");
@@ -22801,7 +22801,7 @@ var AiriaMp4 = (function(){
       });
 
       app.addEventListener("click", function(e){
-        var t = e.target.closest ? e.target.closest("[data-pkg],[data-chan],[data-slot],[data-copych],[data-opench],[data-settheme],[data-save4],[data-share4],[data-badge],[data-studioidea],[data-galtab],[data-setphoto],[data-delphoto],[data-upload],[data-qcat],[data-copyopt],[data-copyreply],[data-replydone],[data-openreply],[data-replyall],[data-limit],[data-opendone],[data-tag],[data-savephoto],[data-copyphoto],[data-copyphototext],[data-sharenow],[data-opencardnews],[data-pubdone],[data-unpub],[data-cand],[data-cycle],[data-qskip],[data-qreset],[data-copyopen],[data-copybio],[data-copythreadbio],[data-copyfirstreply],[data-openfirstreply],[data-copymetabio],[data-copybridge]") : null;
+        var t = e.target.closest ? e.target.closest("[data-pkg],[data-chan],[data-slot],[data-copych],[data-opench],[data-settheme],[data-save4],[data-share4],[data-badge],[data-studioidea],[data-galtab],[data-setphoto],[data-delphoto],[data-upload],[data-qcat],[data-copyopt],[data-copyreply],[data-replydone],[data-openreply],[data-replyall],[data-limit],[data-opendone],[data-tag],[data-savephoto],[data-copyphoto],[data-copyphototext],[data-sharenow],[data-gotext],[data-opencardnews],[data-pubdone],[data-unpub],[data-cand],[data-cycle],[data-qskip],[data-qreset],[data-copyopen],[data-copybio],[data-copythreadbio],[data-copyfirstreply],[data-openfirstreply],[data-copymetabio],[data-copybridge]") : null;
         if(!t) return;
         var it = pkgIdea(S.pkgIdx || 0);
 
@@ -23052,6 +23052,18 @@ var AiriaMp4 = (function(){
           var itSN = ideaById(t.getAttribute("data-idea")) || it || pkgIdea(0);
           var duSN = photoOf(itSN).src;
           sharePhotoNow(duSN, finalScript(itSN, chSN), shareImgName(itSN, chSN, duSN), chSN, itSN);
+          return;
+        }
+        if(t.hasAttribute("data-gotext")){
+          /* 빌드 155 — [바로 올리기] 한 번: 본문(캐프션)을 복사하고 그 플랫폼 업로드 화면을 연다.
+             사진이 없는 릴스·쇼츠 카드용 — 공유 시트 대신 ‘복사 + 앱 열기’를 한 버튼으로 묶었다.
+             (이름 주의: data-copyopen 은 선댓글·대댓글 탭이 이미 쓰고 있다.) */
+          var chCO = t.getAttribute("data-gotext") || "reels";
+          var itCO = ideaById(t.getAttribute("data-idea")) || it || pkgIdea(0);
+          var txCO = finalScript(itCO, chCO);
+          copyTextSilent(txCO, function(){ recordCopy(txCO); });
+          openUrl(uploadUrl(chCO, txCO, threadTopicOf(itCO)));
+          toast("본문을 복사하고 " + CHLABEL[chCO] + " 화면을 열었어요 — 바로 붙여넣으면 돼요", null, null, 5000);
           return;
         }
         if(t.hasAttribute("data-pubdone")){
@@ -23449,7 +23461,7 @@ var AiriaMp4 = (function(){
      ========================================================================== */
   (function(){
     "use strict";
-    var BUILD = 154;
+    var BUILD = 155;
     function $(id){ return document.getElementById(id); }
     function weekday(d){ return ["일","월","화","수","목","금","토"][d.getDay()]; }
     function dateText(){
