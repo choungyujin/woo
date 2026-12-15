@@ -3,10 +3,10 @@
   "package": "com.arisia.socialboard",
   "version": "1.10",
   "build": 168,
-  "sha256": "0d7361be9174ad3085b39a061e670f0e86099e853fcb30059e416943415642d4",
-  "bytes": 46381715,
+  "sha256": "0a743733efb9c340353f979c3ef84627008217796704e27e251e129ee07beb40",
+  "bytes": 46381711,
   "body": "app.enc.json",
   "kdf": "PBKDF2-SHA256",
   "iter": 600000,
-  "updatedAt": "2026-12-15T16:48:18+09:00"
+  "updatedAt": "2026-12-15T16:49:57+09:00"
 }
